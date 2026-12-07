@@ -1,0 +1,243 @@
+[
+  {
+    "slug": "packers-movers-ahmedabad",
+    "name": "Ahmedabad",
+    "type": "city",
+    "parent": null,
+    "intro": "Riddhi Siddhi Packers & Movers is based in Aslali Circle, Ahmedabad. We serve all areas of Ahmedabad city for household shifting, office relocation, and vehicle transport.",
+    "body": "TODO: unique ≥ 500 words – how we serve Ahmedabad from our Aslali office, typical moves, routes, local notes confirmed by the client",
+    "faqs": [
+      { "q": "Where is your office in Ahmedabad?", "a": "Our office is at Bijal Business Centre, Aslali Circle, Near Sardar Patel Ring Road, Ahmedabad." },
+      { "q": "Do you serve all areas of Ahmedabad?", "a": "TODO: answer confirmed by client" },
+      { "q": "What is your service area in Ahmedabad?", "a": "TODO: answer confirmed by client" }
+    ]
+  },
+  {
+    "slug": "packers-movers-aslali",
+    "name": "Aslali",
+    "type": "city",
+    "parent": null,
+    "intro": "Our office is located at Aslali Circle, Ahmedabad. We serve Aslali and all surrounding areas with quick response times.",
+    "body": "TODO: unique ≥ 500 words – how we serve Aslali, local housing, typical moves, landmarks",
+    "faqs": [
+      { "q": "Is your office in Aslali?", "a": "Yes. Our office is at Bijal Business Centre, Aslali Circle, Near Sardar Patel Ring Road, Ahmedabad." },
+      { "q": "How quickly can you respond for a move from Aslali?", "a": "TODO: answer confirmed by client" }
+    ]
+  },
+  {
+    "slug": "packers-movers-sanand",
+    "name": "Sanand",
+    "type": "city",
+    "parent": null,
+    "intro": "We serve Sanand for household shifting, office relocation, and vehicle transport from our Aslali office.",
+    "body": "TODO: unique ≥ 500 words – how we reach Sanand from Aslali, typical moves, local notes",
+    "faqs": [
+      { "q": "Do you offer packers and movers service in Sanand?", "a": "TODO: answer confirmed by client" },
+      { "q": "How far is Sanand from your Aslali office?", "a": "TODO: answer confirmed by client" }
+    ]
+  },
+  {
+    "slug": "packers-movers-gandhinagar",
+    "name": "Gandhinagar",
+    "type": "city",
+    "parent": null,
+    "intro": "We provide packers and movers services in Gandhinagar for homes, offices, and vehicles, travelling from our Aslali base.",
+    "body": "TODO: unique ≥ 500 words – how we reach Gandhinagar, typical moves, sectors, landmarks, local notes",
+    "faqs": [
+      { "q": "Do you serve government quarters in Gandhinagar?", "a": "TODO: answer confirmed by client" },
+      { "q": "What is the transit time from Aslali to Gandhinagar?", "a": "TODO: answer confirmed by client" }
+    ]
+  },
+  {
+    "slug": "packers-movers-vadodara",
+    "name": "Vadodara",
+    "type": "city",
+    "parent": null,
+    "intro": "Riddhi Siddhi Packers & Movers offers household and office shifting to and from Vadodara, with safe transit from Ahmedabad.",
+    "body": "TODO: unique ≥ 500 words – how we serve Vadodara, transit route, typical move types, local notes",
+    "faqs": [
+      { "q": "How long does a Ahmedabad to Vadodara move take?", "a": "TODO: answer confirmed by client" },
+      { "q": "Do you offer door-to-door service in Vadodara?", "a": "TODO: answer confirmed by client" }
+    ]
+  },
+  {
+    "slug": "packers-movers-surat",
+    "name": "Surat",
+    "type": "city",
+    "parent": null,
+    "intro": "We handle household and office relocations between Ahmedabad and Surat, with careful packing for the longer intercity journey.",
+    "body": "TODO: unique ≥ 500 words – how we serve Surat, transit route, typical move types, local notes",
+    "faqs": [
+      { "q": "How long does a move from Ahmedabad to Surat take?", "a": "TODO: answer confirmed by client" },
+      { "q": "What services do you offer in Surat?", "a": "TODO: answer confirmed by client" }
+    ]
+  },
+  {
+    "slug": "packers-movers-narol",
+    "name": "Narol",
+    "type": "area",
+    "parent": "packers-movers-ahmedabad",
+    "zone": "South",
+    "nearby": ["packers-movers-vatva", "packers-movers-aslali", "packers-movers-maninagar"],
+    "intro": "TODO: unique 2–3 sentence intro for Narol",
+    "body": "TODO: unique ≥ 450 words – typical moves, how we reach Narol from Aslali, local notes confirmed by the client",
+    "faqs": [
+      { "q": "TODO", "a": "TODO" },
+      { "q": "TODO", "a": "TODO" }
+    ]
+  },
+  {
+    "slug": "packers-movers-vatva",
+    "name": "Vatva",
+    "type": "area",
+    "parent": "packers-movers-ahmedabad",
+    "zone": "South",
+    "nearby": ["packers-movers-narol", "packers-movers-maninagar", "packers-movers-vastral"],
+    "intro": "TODO: unique 2–3 sentence intro for Vatva",
+    "body": "TODO: unique ≥ 450 words – typical moves, how we reach Vatva from Aslali, local notes confirmed by the client",
+    "faqs": [
+      { "q": "TODO", "a": "TODO" },
+      { "q": "TODO", "a": "TODO" }
+    ]
+  },
+  {
+    "slug": "packers-movers-maninagar",
+    "name": "Maninagar",
+    "type": "area",
+    "parent": "packers-movers-ahmedabad",
+    "zone": "South",
+    "nearby": ["packers-movers-narol", "packers-movers-vatva", "packers-movers-paldi"],
+    "intro": "TODO: unique 2–3 sentence intro for Maninagar",
+    "body": "TODO: unique ≥ 450 words – typical moves, how we reach Maninagar from Aslali, local notes confirmed by the client",
+    "faqs": [
+      { "q": "TODO", "a": "TODO" },
+      { "q": "TODO", "a": "TODO" }
+    ]
+  },
+  {
+    "slug": "packers-movers-paldi",
+    "name": "Paldi",
+    "type": "area",
+    "parent": "packers-movers-ahmedabad",
+    "zone": "West",
+    "nearby": ["packers-movers-maninagar", "packers-movers-satellite", "packers-movers-sarkhej"],
+    "intro": "TODO: unique 2–3 sentence intro for Paldi",
+    "body": "TODO: unique ≥ 450 words – typical moves, how we reach Paldi from Aslali, local notes confirmed by the client",
+    "faqs": [
+      { "q": "TODO", "a": "TODO" },
+      { "q": "TODO", "a": "TODO" }
+    ]
+  },
+  {
+    "slug": "packers-movers-satellite",
+    "name": "Satellite",
+    "type": "area",
+    "parent": "packers-movers-ahmedabad",
+    "zone": "West",
+    "nearby": ["packers-movers-paldi", "packers-movers-south-bopal", "packers-movers-sarkhej"],
+    "intro": "TODO: unique 2–3 sentence intro for Satellite",
+    "body": "TODO: unique ≥ 450 words – typical moves, how we reach Satellite from Aslali, local notes confirmed by the client",
+    "faqs": [
+      { "q": "TODO", "a": "TODO" },
+      { "q": "TODO", "a": "TODO" }
+    ]
+  },
+  {
+    "slug": "packers-movers-south-bopal",
+    "name": "South Bopal",
+    "type": "area",
+    "parent": "packers-movers-ahmedabad",
+    "zone": "West",
+    "nearby": ["packers-movers-shela", "packers-movers-satellite", "packers-movers-sarkhej"],
+    "intro": "TODO: unique 2–3 sentence intro for South Bopal",
+    "body": "TODO: unique ≥ 450 words – typical moves, how we reach South Bopal from Aslali, local notes confirmed by the client",
+    "faqs": [
+      { "q": "TODO", "a": "TODO" },
+      { "q": "TODO", "a": "TODO" }
+    ]
+  },
+  {
+    "slug": "packers-movers-shela",
+    "name": "Shela",
+    "type": "area",
+    "parent": "packers-movers-ahmedabad",
+    "zone": "West",
+    "nearby": ["packers-movers-south-bopal", "packers-movers-sarkhej", "packers-movers-sanand"],
+    "intro": "TODO: unique 2–3 sentence intro for Shela",
+    "body": "TODO: unique ≥ 450 words – typical moves, how we reach Shela from Aslali, local notes confirmed by the client",
+    "faqs": [
+      { "q": "TODO", "a": "TODO" },
+      { "q": "TODO", "a": "TODO" }
+    ]
+  },
+  {
+    "slug": "packers-movers-sarkhej",
+    "name": "Sarkhej",
+    "type": "area",
+    "parent": "packers-movers-ahmedabad",
+    "zone": "West",
+    "nearby": ["packers-movers-shela", "packers-movers-south-bopal", "packers-movers-satellite"],
+    "intro": "TODO: unique 2–3 sentence intro for Sarkhej",
+    "body": "TODO: unique ≥ 450 words – typical moves, how we reach Sarkhej from Aslali, local notes confirmed by the client",
+    "faqs": [
+      { "q": "TODO", "a": "TODO" },
+      { "q": "TODO", "a": "TODO" }
+    ]
+  },
+  {
+    "slug": "packers-movers-gota",
+    "name": "Gota",
+    "type": "area",
+    "parent": "packers-movers-ahmedabad",
+    "zone": "North",
+    "nearby": ["packers-movers-chandkheda", "packers-movers-gandhinagar", "packers-movers-satellite"],
+    "intro": "TODO: unique 2–3 sentence intro for Gota",
+    "body": "TODO: unique ≥ 450 words – typical moves, how we reach Gota from Aslali, local notes confirmed by the client",
+    "faqs": [
+      { "q": "TODO", "a": "TODO" },
+      { "q": "TODO", "a": "TODO" }
+    ]
+  },
+  {
+    "slug": "packers-movers-chandkheda",
+    "name": "Chandkheda",
+    "type": "area",
+    "parent": "packers-movers-ahmedabad",
+    "zone": "North",
+    "nearby": ["packers-movers-gota", "packers-movers-gandhinagar", "packers-movers-nikol"],
+    "intro": "TODO: unique 2–3 sentence intro for Chandkheda",
+    "body": "TODO: unique ≥ 450 words – typical moves, how we reach Chandkheda from Aslali, local notes confirmed by the client",
+    "faqs": [
+      { "q": "TODO", "a": "TODO" },
+      { "q": "TODO", "a": "TODO" }
+    ]
+  },
+  {
+    "slug": "packers-movers-nikol",
+    "name": "Nikol",
+    "type": "area",
+    "parent": "packers-movers-ahmedabad",
+    "zone": "East",
+    "nearby": ["packers-movers-vastral", "packers-movers-chandkheda", "packers-movers-vatva"],
+    "intro": "TODO: unique 2–3 sentence intro for Nikol",
+    "body": "TODO: unique ≥ 450 words – typical moves, how we reach Nikol from Aslali, local notes confirmed by the client",
+    "faqs": [
+      { "q": "TODO", "a": "TODO" },
+      { "q": "TODO", "a": "TODO" }
+    ]
+  },
+  {
+    "slug": "packers-movers-vastral",
+    "name": "Vastral",
+    "type": "area",
+    "parent": "packers-movers-ahmedabad",
+    "zone": "East",
+    "nearby": ["packers-movers-nikol", "packers-movers-vatva", "packers-movers-narol"],
+    "intro": "TODO: unique 2–3 sentence intro for Vastral",
+    "body": "TODO: unique ≥ 450 words – typical moves, how we reach Vastral from Aslali, local notes confirmed by the client",
+    "faqs": [
+      { "q": "TODO", "a": "TODO" },
+      { "q": "TODO", "a": "TODO" }
+    ]
+  }
+]

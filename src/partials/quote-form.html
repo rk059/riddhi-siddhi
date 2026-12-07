@@ -1,0 +1,91 @@
+<!-- partial: quote-form – embeddable quote form card (used in hero + dedicated page) -->
+<!-- Usage: replace {{form.action}} with the web3forms endpoint, {{form.service_default}} with a pre-selected service -->
+<form class="qform" id="quote" aria-label="Free moving quote"
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  novalidate>
+  <input type="hidden" name="access_key" value="{{site.web3forms_key}}">
+  <input type="hidden" name="subject" value="New Moving Quote Request – {{site.name}}">
+  <input type="hidden" name="redirect" value="{{site.canonical}}/thank-you/">
+  <!-- Honeypot anti-spam -->
+  <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" aria-hidden="true">
+
+  <h2 class="qform-title">Free Moving Quote</h2>
+  <p class="qform-sub">Takes less than a minute. No obligation.</p>
+
+  <!-- Move-type tabs -->
+  <div class="tabs" role="group" aria-label="Type of move">
+    <input type="radio" name="move_type" id="mt-home" value="Home" checked class="sr-only">
+    <label for="mt-home" class="tab-label">
+      <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>
+      Home
+    </label>
+    <input type="radio" name="move_type" id="mt-office" value="Office" class="sr-only">
+    <label for="mt-office" class="tab-label">
+      <svg class="ico" aria-hidden="true"><use href="#i-building"/></svg>
+      Office
+    </label>
+    <input type="radio" name="move_type" id="mt-vehicle" value="Vehicle" class="sr-only">
+    <label for="mt-vehicle" class="tab-label">
+      <svg class="ico" aria-hidden="true"><use href="#i-car"/></svg>
+      Vehicle
+    </label>
+  </div>
+
+  <div class="form-row">
+    <div class="form-field">
+      <label for="qf-name" class="sr-only">Your name</label>
+      <input class="input" id="qf-name" name="name" type="text" placeholder="Your name"
+        autocomplete="name" required aria-required="true">
+      <span class="field-error" role="alert" aria-live="polite"></span>
+    </div>
+    <div class="form-field">
+      <label for="qf-mobile" class="sr-only">Mobile number</label>
+      <input class="input" id="qf-mobile" name="mobile" type="tel" placeholder="Mobile number"
+        autocomplete="tel" required aria-required="true"
+        pattern="[6-9][0-9]{9}" inputmode="numeric" maxlength="10">
+      <span class="field-error" role="alert" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-field">
+      <label for="qf-from" class="sr-only">Moving from</label>
+      <input class="input" id="qf-from" name="from_location" type="text" placeholder="Moving from" required aria-required="true">
+      <span class="field-error" role="alert" aria-live="polite"></span>
+    </div>
+    <div class="form-field">
+      <label for="qf-to" class="sr-only">Moving to</label>
+      <input class="input" id="qf-to" name="to_location" type="text" placeholder="Moving to" required aria-required="true">
+      <span class="field-error" role="alert" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-field">
+      <label for="qf-date" class="sr-only">Moving date</label>
+      <input class="input" id="qf-date" name="moving_date" type="date" aria-label="Moving date">
+    </div>
+    <div class="form-field">
+      <label for="qf-size" class="sr-only">Home size</label>
+      <select class="input" id="qf-size" name="property_size" aria-label="Home size">
+        <option value="">Home size</option>
+        <option>1 BHK</option>
+        <option>2 BHK</option>
+        <option>3 BHK</option>
+        <option>4+ BHK / Villa</option>
+        <option>Office</option>
+        <option>Vehicle only</option>
+      </select>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-red btn-full">
+    Get My Free Quote
+    <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+  </button>
+  <p class="form-note">
+    <svg class="ico ico-xs" aria-hidden="true"><use href="#i-shield"/></svg>
+    Your details are safe with us. We'll call you back within the hour.
+  </p>
+</form>

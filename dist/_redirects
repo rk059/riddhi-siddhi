@@ -1,0 +1,7 @@
+# Cloudflare Pages _redirects file
+
+# Redirect non-www to www (Cloudflare handles this natively – add as fallback)
+# http://riddhisiddhipackersmovers.com/* https://www.riddhisiddhipackersmovers.com/:splat 301
+
+# 404 fallback
+/* /404.html 404

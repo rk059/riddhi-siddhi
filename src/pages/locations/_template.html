@@ -1,0 +1,206 @@
+<!-- page-meta
+{
+  "title": "Packers and Movers in {{location.name}} | Riddhi Siddhi Packers & Movers",
+  "description": "Trusted packers and movers in {{location.name}}. Household shifting, office relocation and vehicle transport from Aslali, Ahmedabad. Free quote.",
+  "path": "/locations/{{location.slug}}/",
+  "og_type": "website",
+  "schema_type": "location",
+  "breadcrumbs": [
+    {"name":"Home","url":"/"},
+    {"name":"Our Locations","url":"/locations/"},
+    {"name":"{{location.name}}","url":null}
+  ],
+  "noindex": false
+}
+-->
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>{{> head}}</head>
+<body>
+{{> header}}
+<main id="main-content">
+  {{> breadcrumb}}
+
+  <!-- ══ INNER PAGE HEADER ════════════════════════════════ -->
+  <section class="page-header" aria-labelledby="loc-h1">
+    <div class="wrap">
+      <div class="page-header-inner">
+        <div>
+          <span class="pill">Service Area</span>
+          <h1 id="loc-h1">Packers and Movers in {{location.name}}</h1>
+          <p class="lead">{{location.intro}}</p>
+          <div class="hero-cta">
+            <a href="/get-free-quote/" class="btn btn-red">
+              <svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg>
+              Get a Free Quote
+            </a>
+            <a href="tel:{{site.phone}}" class="btn btn-line">
+              <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
+              Call Now
+            </a>
+            <a href="https://wa.me/{{site.whatsapp}}?text={{site.whatsapp_message_default|url}}"
+               class="btn btn-wa" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="page-header-form">
+          {{> quote-form}}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICES IN THIS AREA ════════════════════════════ -->
+  <section aria-labelledby="loc-svc-heading">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="pill">What We Offer</span>
+        <h2 id="loc-svc-heading">Moving Services in {{location.name}}</h2>
+        <p class="sec-lead">
+          We provide all our packing and moving services in {{location.name}}.
+          Our team travels from our Aslali Circle office to serve you on time.
+        </p>
+      </div>
+      <div class="svc-grid">
+        <a href="/services/household-shifting/" class="svc-card reveal">
+          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></div>
+          <div><h3>Household Shifting</h3><p>Complete home moving with professional packing and furniture disassembly.</p><span class="svc-link">Learn more →</span></div>
+        </a>
+        <a href="/services/office-relocation/" class="svc-card reveal">
+          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#i-building"/></svg></div>
+          <div><h3>Office Relocation</h3><p>Planned office moves with minimal downtime for your business.</p><span class="svc-link">Learn more →</span></div>
+        </a>
+        <a href="/services/car-transportation/" class="svc-card reveal">
+          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg></div>
+          <div><h3>Car &amp; Bike Transport</h3><p>Safe vehicle carrier service with condition checks and proper securing.</p><span class="svc-link">Learn more →</span></div>
+        </a>
+        <a href="/services/packing-unpacking/" class="svc-card reveal">
+          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></div>
+          <div><h3>Packing &amp; Unpacking</h3><p>Standalone packing with quality materials for homes and offices.</p><span class="svc-link">Learn more →</span></div>
+        </a>
+        <a href="/services/local-shifting/" class="svc-card reveal">
+          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#i-pinpath"/></svg></div>
+          <div><h3>Local Shifting</h3><p>Quick moves within Ahmedabad with on-time pickup and delivery.</p><span class="svc-link">Learn more →</span></div>
+        </a>
+        <a href="/services/warehousing-storage/" class="svc-card reveal">
+          <div class="svc-icon"><svg class="ico" aria-hidden="true"><use href="#i-warehouse"/></svg></div>
+          <div><h3>Storage</h3><p>Short- and long-term storage at our secure Aslali facility.</p><span class="svc-link">Learn more →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PROCESS ════════════════════════════════════════════ -->
+  <section style="background:var(--cream)" aria-labelledby="loc-proc-heading">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="pill">How It Works</span>
+        <h2 id="loc-proc-heading">How We Move You in {{location.name}}</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <span class="step-num">1</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg>
+          <h3>Free Survey</h3>
+          <p>We visit your location in {{location.name}} for a free assessment and fixed quote.</p>
+        </div>
+        <div class="step-card reveal">
+          <span class="step-num">2</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>
+          <h3>Schedule</h3>
+          <p>We confirm the move date, time and all details in writing.</p>
+        </div>
+        <div class="step-card reveal">
+          <span class="step-num">3</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-box"/></svg>
+          <h3>Pack</h3>
+          <p>Our team arrives with all materials and carefully packs each item.</p>
+        </div>
+        <div class="step-card reveal">
+          <span class="step-num">4</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>
+          <h3>Transport</h3>
+          <p>Goods are transported safely to your new address.</p>
+        </div>
+        <div class="step-card reveal">
+          <span class="step-num">5</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+          <h3>Delivery</h3>
+          <p>Unloading, placement and a final walkthrough to confirm everything arrived.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FAQ ════════════════════════════════════════════════ -->
+  <section aria-labelledby="loc-faq-heading">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="pill">FAQ</span>
+        <h2 id="loc-faq-heading">Common Questions – {{location.name}}</h2>
+      </div>
+      <div class="faq-list" style="max-width:720px;margin:0 auto" itemscope itemtype="https://schema.org/FAQPage">
+        {{location.faqs_html}}
+        <!-- Generic fallback FAQ if location-specific FAQs are all TODOs -->
+        <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <summary itemprop="name">
+            Which areas in {{location.name}} do you cover?
+            <span class="faq-toggle"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span>
+          </summary>
+          <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p itemprop="text">We cover all residential and commercial areas within {{location.name}}. Contact us to confirm coverage for your specific street or society.</p>
+          </div>
+        </details>
+        <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <summary itemprop="name">
+            How far is your office from {{location.name}}?
+            <span class="faq-toggle"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></span>
+          </summary>
+          <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p itemprop="text">Our office is located at Aslali Circle, Ahmedabad, near the Sardar Patel Ring Road. We are well connected to reach {{location.name}} quickly. Call us for an accurate travel-time estimate for your move date.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ OUR OFFICE ═════════════════════════════════════════ -->
+  <section style="background:var(--cream)" aria-labelledby="office-heading">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="pill">Our Location</span>
+        <h2 id="office-heading">Our Office</h2>
+        <p class="sec-lead">We are based in Aslali, Ahmedabad. All moves across {{location.name}} are operated from here.</p>
+      </div>
+      <div class="contact-box reveal" style="max-width:520px;margin:0 auto">
+        <div class="contact-item">
+          <div class="contact-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-pinpath"/></svg></div>
+          <div><small>Address</small><span>{{site.address_full}}</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></div>
+          <div><small>Phone / WhatsApp</small>
+            <a href="tel:{{site.phone}}" style="font-weight:600;color:var(--navy)">{{site.phone_display}}</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></div>
+          <div><small>Hours</small><span>{{site.hours_open}} – {{site.hours_close}}, Mon–Sun</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+{{> cta-banner}}
+{{> footer}}
+{{> mobile-bar}}
+<a href="https://wa.me/{{site.whatsapp}}?text={{site.whatsapp_message_default|url}}"
+   class="fab-wa" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer">
+  <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+</a>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

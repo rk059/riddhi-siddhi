@@ -1,0 +1,114 @@
+<!-- partial: header -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<header class="site-header" role="banner">
+  <div class="wrap header-inner">
+    <!-- Logo -->
+    <a href="/" class="brand" aria-label="Riddhi Siddhi Packers &amp; Movers – Home">
+      <picture>
+        <source type="image/webp" srcset="/assets/logo/web/logo-header-58.webp 1x, /assets/logo/web/logo-header-116.webp 2x, /assets/logo/web/logo-header-174.webp 3x">
+        <img src="/assets/logo/web/logo-header-58.png" srcset="/assets/logo/web/logo-header-116.png 2x" width="58" height="58" alt="Riddhi Siddhi Packers &amp; Movers logo" fetchpriority="high">
+      </picture>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="main-nav" aria-label="Main navigation" id="main-nav">
+      <ul class="nav-list" role="list">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/about-us/" class="nav-link">About Us</a></li>
+        <li class="has-dropdown">
+          <button class="nav-link nav-btn" aria-expanded="false" aria-haspopup="true" aria-controls="services-menu">
+            Our Services
+            <svg class="ico ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <ul class="dropdown services-dropdown" id="services-menu" role="list">
+            <li><a href="/services/household-shifting/">Household Shifting</a></li>
+            <li><a href="/services/office-relocation/">Office Relocation</a></li>
+            <li><a href="/services/local-shifting/">Local Shifting</a></li>
+            <li><a href="/services/domestic-relocation/">Domestic Relocation</a></li>
+            <li><a href="/services/car-transportation/">Car Transportation</a></li>
+            <li><a href="/services/bike-transportation/">Bike Transportation</a></li>
+            <li><a href="/services/packing-unpacking/">Packing &amp; Unpacking</a></li>
+            <li><a href="/services/loading-unloading/">Loading &amp; Unloading</a></li>
+            <li><a href="/services/warehousing-storage/">Warehousing &amp; Storage</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button class="nav-link nav-btn" aria-expanded="false" aria-haspopup="true" aria-controls="locations-menu">
+            Our Locations
+            <svg class="ico ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <!-- Mega-dropdown: 5 columns (4 zones + Gujarat cities) -->
+          <div class="mega-dropdown" id="locations-menu" role="region" aria-label="Locations menu">
+            <div class="mega-col">
+              <span class="mega-heading">South Ahmedabad</span>
+              <ul role="list">
+                <li><a href="/locations/packers-movers-narol/">Narol</a></li>
+                <li><a href="/locations/packers-movers-vatva/">Vatva</a></li>
+                <li><a href="/locations/packers-movers-maninagar/">Maninagar</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <span class="mega-heading">West Ahmedabad</span>
+              <ul role="list">
+                <li><a href="/locations/packers-movers-paldi/">Paldi</a></li>
+                <li><a href="/locations/packers-movers-satellite/">Satellite</a></li>
+                <li><a href="/locations/packers-movers-south-bopal/">South Bopal</a></li>
+                <li><a href="/locations/packers-movers-shela/">Shela</a></li>
+                <li><a href="/locations/packers-movers-sarkhej/">Sarkhej</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <span class="mega-heading">North Ahmedabad</span>
+              <ul role="list">
+                <li><a href="/locations/packers-movers-gota/">Gota</a></li>
+                <li><a href="/locations/packers-movers-chandkheda/">Chandkheda</a></li>
+              </ul>
+              <span class="mega-heading" style="margin-top:16px">East Ahmedabad</span>
+              <ul role="list">
+                <li><a href="/locations/packers-movers-nikol/">Nikol</a></li>
+                <li><a href="/locations/packers-movers-vastral/">Vastral</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <span class="mega-heading">Ahmedabad City</span>
+              <ul role="list">
+                <li><a href="/locations/packers-movers-ahmedabad/">Ahmedabad</a></li>
+                <li><a href="/locations/packers-movers-aslali/">Aslali</a></li>
+              </ul>
+              <span class="mega-heading" style="margin-top:16px">Gujarat Cities</span>
+              <ul role="list">
+                <li><a href="/locations/packers-movers-sanand/">Sanand</a></li>
+                <li><a href="/locations/packers-movers-gandhinagar/">Gandhinagar</a></li>
+                <li><a href="/locations/packers-movers-vadodara/">Vadodara</a></li>
+                <li><a href="/locations/packers-movers-surat/">Surat</a></li>
+              </ul>
+            </div>
+            <div class="mega-footer">
+              <a href="/locations/" class="mega-all-link">View all locations →</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="/contact-us/" class="nav-link">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <!-- Phone block (desktop only) -->
+    <a href="tel:{{site.phone}}" class="header-phone" aria-label="Call us now">
+      <span class="header-phone-icon" aria-hidden="true">
+        <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
+      </span>
+      <span class="header-phone-text">
+        <small>Call us now</small>
+        <strong>{{site.phone_display}}</strong>
+      </span>
+    </a>
+
+    <!-- Primary CTA -->
+    <a href="/get-free-quote/" class="btn btn-red header-cta">Get a Free Quote</a>
+
+    <!-- Hamburger (mobile) -->
+    <button class="burger" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">
+      <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+</header>

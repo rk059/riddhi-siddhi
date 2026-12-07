@@ -1,0 +1,18 @@
+<!-- partial: mobile-bar – fixed bottom action bar, visible at ≤640px only -->
+<nav class="mobile-bar" aria-label="Quick actions" role="navigation">
+  <a href="tel:{{site.phone}}" class="mbar-item mbar-call">
+    <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
+    <span>Call</span>
+  </a>
+  <a href="https://wa.me/{{site.whatsapp}}?text={{site.whatsapp_message_default|url}}"
+     class="mbar-item mbar-wa"
+     target="_blank"
+     rel="noopener noreferrer">
+    <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+    <span>WhatsApp</span>
+  </a>
+  <a href="/get-free-quote/" class="mbar-item mbar-quote">
+    <svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg>
+    <span>Free Quote</span>
+  </a>
+</nav>

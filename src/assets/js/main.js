@@ -1,0 +1,186 @@
+/**
+ * main.js – Riddhi Siddhi Packers & Movers
+ * ES2018, deferred. Target: < 15 KB minified.
+ */
+(function () {
+  'use strict';
+
+  // ── Year placeholder ──────────────────────────────────────────────────────────
+  document.querySelectorAll('[data-year]').forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+
+  // ── Mobile navigation toggle ──────────────────────────────────────────────────
+  var toggle = document.getElementById('nav-toggle');
+  var nav    = document.getElementById('main-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = document.body.classList.toggle('nav-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        document.body.classList.remove('nav-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
+        document.body.classList.remove('nav-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  }
+
+  // ── Dropdown menus ────────────────────────────────────────────────────────────
+  document.querySelectorAll('.nav-btn').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.nav-btn').forEach(function (b) {
+        if (b !== btn) b.setAttribute('aria-expanded', 'false');
+      });
+      btn.setAttribute('aria-expanded', String(!expanded));
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.has-dropdown')) {
+      document.querySelectorAll('.nav-btn').forEach(function (b) {
+        b.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.nav-btn').forEach(function (b) {
+        b.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+
+  // ── Scroll reveal ─────────────────────────────────────────────────────────────
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // ── Quote form – client-side validation ───────────────────────────────────────
+  var qform = document.getElementById('quote');
+  if (qform) {
+    qform.addEventListener('submit', function (e) {
+      var valid = true;
+
+      // Name
+      var nameInput = qform.querySelector('[name="name"]');
+      if (nameInput) {
+        var nameErr = nameInput.nextElementSibling;
+        if (!nameInput.value.trim()) {
+          showError(nameInput, nameErr, 'Please enter your name.');
+          valid = false;
+        } else {
+          clearError(nameInput, nameErr);
+        }
+      }
+
+      // Mobile – Indian 10-digit starting 6-9
+      var mobileInput = qform.querySelector('[name="mobile"]');
+      if (mobileInput) {
+        var mobileErr = mobileInput.nextElementSibling;
+        var mobileVal = mobileInput.value.trim();
+        if (!mobileVal || !/^[6-9][0-9]{9}$/.test(mobileVal)) {
+          showError(mobileInput, mobileErr, 'Enter a valid 10-digit Indian mobile number.');
+          valid = false;
+        } else {
+          clearError(mobileInput, mobileErr);
+        }
+      }
+
+      // From location
+      var fromInput = qform.querySelector('[name="from_location"]');
+      if (fromInput) {
+        var fromErr = fromInput.nextElementSibling;
+        if (!fromInput.value.trim()) {
+          showError(fromInput, fromErr, 'Please enter your current location.');
+          valid = false;
+        } else {
+          clearError(fromInput, fromErr);
+        }
+      }
+
+      // To location
+      var toInput = qform.querySelector('[name="to_location"]');
+      if (toInput) {
+        var toErr = toInput.nextElementSibling;
+        if (!toInput.value.trim()) {
+          showError(toInput, toErr, 'Please enter your destination.');
+          valid = false;
+        } else {
+          clearError(toInput, toErr);
+        }
+      }
+
+      if (!valid) e.preventDefault();
+    });
+
+    // Real-time clear on input
+    qform.querySelectorAll('.input').forEach(function (input) {
+      input.addEventListener('input', function () {
+        var errEl = input.nextElementSibling;
+        if (errEl && errEl.classList.contains('field-error')) {
+          clearError(input, errEl);
+        }
+      });
+    });
+  }
+
+  function showError(input, errEl, msg) {
+    input.setAttribute('aria-invalid', 'true');
+    if (errEl) errEl.textContent = msg;
+  }
+  function clearError(input, errEl) {
+    input.removeAttribute('aria-invalid');
+    if (errEl) errEl.textContent = '';
+  }
+
+  // ── Map facade (lazy Google Maps embed) ───────────────────────────────────────
+  var mapEl = document.querySelector('.contact-map');
+  if (mapEl) {
+    var embedSrc = mapEl.dataset.src; // Phase G: set data-src to the Google Maps embed URL
+    if (embedSrc) {
+      // Show static placeholder until user clicks
+      var mapBtn = document.createElement('button');
+      mapBtn.className = 'btn btn-line btn-full';
+      mapBtn.style.cssText = 'height:100%;border-radius:0;position:absolute;inset:0;width:100%';
+      mapBtn.textContent = 'Show Map';
+      mapEl.style.position = 'relative';
+      mapEl.appendChild(mapBtn);
+      mapBtn.addEventListener('click', function () {
+        var iframe = document.createElement('iframe');
+        iframe.src = embedSrc;
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('loading', 'lazy');
+        iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+        iframe.title = 'Riddhi Siddhi Packers & Movers on Google Maps';
+        mapEl.innerHTML = '';
+        mapEl.appendChild(iframe);
+      }, { once: true });
+    }
+  }
+
+  // ── GA4 (Phase H: add measurement ID) ────────────────────────────────────────
+  // Replace 'G-XXXXXXXXXX' with the real GA4 measurement ID before go-live.
+  // The GA4 script tag is intentionally not added here until the client's
+  // privacy policy and cookie consent are confirmed.
+  // See TODO.md for the ga4_id setup task.
+
+})();

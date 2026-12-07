@@ -1,0 +1,72 @@
+<!-- page-meta
+{
+  "title": "Get a Free Moving Quote | Riddhi Siddhi Packers & Movers, Ahmedabad",
+  "description": "Get a free, no-obligation moving quote from Riddhi Siddhi Packers & Movers. Fill the form and we will call you back within the hour.",
+  "path": "/get-free-quote/",
+  "og_type": "website",
+  "schema_type": "webpage",
+  "breadcrumbs": [
+    {"name":"Home","url":"/"},
+    {"name":"Get a Free Quote","url":null}
+  ],
+  "noindex": false
+}
+-->
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>{{> head}}</head>
+<body>
+{{> header}}
+<main id="main-content">
+  {{> breadcrumb}}
+
+  <section style="background:var(--cream);padding:60px 0 90px">
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+        <!-- Left: copy -->
+        <div>
+          <span class="pill">Free &amp; No Obligation</span>
+          <h1 style="margin-bottom:16px">Get Your Free Moving Quote</h1>
+          <p style="font-size:17px;color:var(--body-2);margin-bottom:24px;line-height:1.65">
+            Fill the form and our team will call you back within the hour to discuss your move,
+            answer questions and give you a fixed, written quote.
+          </p>
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-icon"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div>
+              <div><h3>Fixed quote, no hidden charges</h3><p>What we quote is what you pay.</p></div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></div>
+              <div><h3>We call you back within the hour</h3><p>During business hours, we respond fast.</p></div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></div>
+              <div><h3>No obligation to book</h3><p>Get the quote and decide at your convenience.</p></div>
+            </div>
+          </div>
+          <div style="margin-top:28px">
+            <a href="tel:{{site.phone}}" class="btn btn-line">
+              <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
+              Prefer to call? {{site.phone_display}}
+            </a>
+          </div>
+        </div>
+        <!-- Right: form -->
+        <div>
+          {{> quote-form}}
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+{{> footer}}
+{{> mobile-bar}}
+<a href="https://wa.me/{{site.whatsapp}}?text={{site.whatsapp_message_default|url}}"
+   class="fab-wa" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer">
+  <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+</a>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

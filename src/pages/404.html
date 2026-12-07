@@ -1,0 +1,47 @@
+<!-- page-meta
+{
+  "title": "Page Not Found | Riddhi Siddhi Packers & Movers",
+  "description": "The page you are looking for could not be found. Return to the Riddhi Siddhi Packers & Movers home page.",
+  "path": "/404/",
+  "og_type": "website",
+  "schema_type": "none",
+  "breadcrumbs": null,
+  "noindex": true
+}
+-->
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>{{> head}}</head>
+<body>
+{{> header}}
+<main id="main-content">
+  <section style="background:var(--cream);padding:100px 0;text-align:center">
+    <div class="wrap" style="max-width:600px">
+      <p style="font-size:96px;font-family:var(--font-head);font-weight:800;color:var(--red);line-height:1;margin-bottom:16px">404</p>
+      <h1 style="color:var(--navy);margin-bottom:16px">Page Not Found</h1>
+      <p style="font-size:17px;color:var(--body-2);margin-bottom:32px;line-height:1.65">
+        Sorry, the page you are looking for does not exist or may have moved.
+        Try the links below to find what you need.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:40px">
+        <a href="/" class="btn btn-red">Home</a>
+        <a href="/services/" class="btn btn-line">Our Services</a>
+        <a href="/locations/" class="btn btn-line">Service Areas</a>
+        <a href="/contact-us/" class="btn btn-line">Contact Us</a>
+      </div>
+      <a href="/get-free-quote/" class="btn btn-sun">
+        <svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg>
+        Get a Free Quote
+      </a>
+    </div>
+  </section>
+</main>
+{{> footer}}
+{{> mobile-bar}}
+<a href="https://wa.me/{{site.whatsapp}}?text={{site.whatsapp_message_default|url}}"
+   class="fab-wa" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer">
+  <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+</a>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

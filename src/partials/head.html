@@ -1,0 +1,42 @@
+<!-- partial: head – inject into <head> of every page -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>{{page.title}}</title>
+<meta name="description" content="{{page.description}}">
+<link rel="canonical" href="{{site.canonical}}{{page.path}}">
+<!-- Open Graph -->
+<meta property="og:type" content="{{page.og_type|website}}">
+<meta property="og:title" content="{{page.title}}">
+<meta property="og:description" content="{{page.description}}">
+<meta property="og:url" content="{{site.canonical}}{{page.path}}">
+<meta property="og:image" content="{{site.canonical}}{{site.og_image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{site.og_image_alt}}">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="{{site.name}}">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{page.title}}">
+<meta name="twitter:description" content="{{page.description}}">
+<meta name="twitter:image" content="{{site.canonical}}{{site.og_image}}">
+<!-- Icons -->
+<link rel="icon" href="/assets/logo/favicon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/logo/app-icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/logo/app-icons/site.webmanifest">
+<meta name="theme-color" content="#172554">
+<!-- Fonts: preload critical weights (self-hosted WOFF2) -->
+<link rel="preload" href="/assets/fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Stylesheet -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<!-- JSON-LD structured data -->
+{{page.jsonld}}
+<!-- GA4 – Phase H: uncomment and replace with real measurement ID after client confirms privacy policy -->
+<!-- <script async src="https://www.googletagmanager.com/gtag/js?id={{site.ga4_id}}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{site.ga4_id}}');</script> -->

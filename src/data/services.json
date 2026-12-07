@@ -1,0 +1,176 @@
+[
+  {
+    "slug": "household-shifting",
+    "name": "Household Shifting",
+    "short": "Careful packing and moving of your complete home – furniture, kitchen, electronics and fragile items.",
+    "icon": "home",
+    "schema_type": "Household goods moving",
+    "schema_desc": "Careful packing and moving of complete homes – furniture, kitchen items, electronics and fragile goods.",
+    "includes": [
+      "Pre-move survey",
+      "Multi-layer packing with bubble wrap and cartons",
+      "Furniture disassembly and assembly",
+      "Safe loading and transport",
+      "Delivery and unpacking at destination"
+    ],
+    "faqs": [
+      { "q": "How do you pack fragile items?", "a": "TODO: answer confirmed by client" },
+      { "q": "Do you offer door-to-door service?", "a": "TODO: answer confirmed by client" },
+      { "q": "How is furniture protected during transport?", "a": "TODO: answer confirmed by client" }
+    ]
+  },
+  {
+    "slug": "office-relocation",
+    "name": "Office Relocation",
+    "short": "Planned office moves with labelled packing of files, IT equipment and furniture to reduce downtime.",
+    "icon": "building",
+    "schema_type": "Office relocation",
+    "schema_desc": "Planned office moves with labelled packing of files, IT equipment and furniture to reduce downtime.",
+    "includes": [
+      "Pre-move planning and labelling",
+      "Packing of IT equipment and servers",
+      "Furniture disassembly and reassembly",
+      "Secure document packing",
+      "After-hours or weekend moves available"
+    ],
+    "faqs": [
+      { "q": "Can you move IT equipment safely?", "a": "TODO: answer confirmed by client" },
+      { "q": "Do you offer weekend or after-hours office moves?", "a": "TODO: answer confirmed by client" },
+      { "q": "How do you minimise business downtime?", "a": "TODO: answer confirmed by client" }
+    ]
+  },
+  {
+    "slug": "local-shifting",
+    "name": "Local Shifting",
+    "short": "Quick, organised moves within Ahmedabad and nearby areas, with on-time pickup and delivery.",
+    "icon": "pinpath",
+    "schema_type": "Local moving",
+    "schema_desc": "Quick, organised moves within Ahmedabad and nearby areas, with on-time pickup and delivery.",
+    "includes": [
+      "Same-day or next-day availability",
+      "Packing and loading",
+      "Local transport within Ahmedabad",
+      "Unloading and placement"
+    ],
+    "faqs": [
+      { "q": "Can you do a same-day local shift?", "a": "TODO: answer confirmed by client" },
+      { "q": "What areas in Ahmedabad do you cover?", "a": "TODO: answer confirmed by client" },
+      { "q": "How is pricing calculated for local moves?", "a": "TODO: answer confirmed by client" }
+    ]
+  },
+  {
+    "slug": "domestic-relocation",
+    "name": "Domestic Relocation",
+    "short": "Intercity moves from Gujarat to other states, with secure loading and tracked transit.",
+    "icon": "route",
+    "schema_type": "Interstate moving",
+    "schema_desc": "Intercity moves from Gujarat to other states, with secure loading and tracked transit.",
+    "includes": [
+      "Long-distance packing with transit protection",
+      "GPS-tracked transport",
+      "Door-to-door intercity delivery",
+      "Transit insurance option"
+    ],
+    "faqs": [
+      { "q": "Which cities do you move to?", "a": "TODO: answer confirmed by client" },
+      { "q": "How long does an intercity move take?", "a": "TODO: answer confirmed by client" },
+      { "q": "Is transit insurance available?", "a": "TODO: answer confirmed by client" }
+    ]
+  },
+  {
+    "slug": "car-transportation",
+    "name": "Car Transportation",
+    "short": "Safe car carrier transport with proper loading and condition checks at pickup and delivery.",
+    "icon": "car",
+    "schema_type": "Vehicle transport",
+    "schema_desc": "Safe car carrier transport with proper loading, strapping and condition checks at pickup and delivery.",
+    "includes": [
+      "Condition check and documentation at pickup",
+      "Enclosed or open car carrier",
+      "Proper strapping and securing",
+      "Delivery with final condition check"
+    ],
+    "faqs": [
+      { "q": "Is my car fully covered during transport?", "a": "TODO: answer confirmed by client" },
+      { "q": "Do you offer enclosed car transport?", "a": "TODO: answer confirmed by client" },
+      { "q": "How do you document the car condition before and after?", "a": "TODO: answer confirmed by client" }
+    ]
+  },
+  {
+    "slug": "bike-transportation",
+    "name": "Bike Transportation",
+    "short": "Two-wheelers packed and secured to prevent scratches and damage during transit.",
+    "icon": "bike",
+    "schema_type": "Motorcycle transport",
+    "schema_desc": "Two-wheelers packed and secured with proper wrapping to prevent scratches and damage during transit.",
+    "includes": [
+      "Bike wrapping with protective material",
+      "Proper crating or strapping",
+      "Fuel drained to safe level before transport",
+      "Delivery with condition check"
+    ],
+    "faqs": [
+      { "q": "Will my bike get scratched during transport?", "a": "TODO: answer confirmed by client" },
+      { "q": "Do I need to drain the fuel before handover?", "a": "TODO: answer confirmed by client" },
+      { "q": "Can you transport a scooter or electric bike?", "a": "TODO: answer confirmed by client" }
+    ]
+  },
+  {
+    "slug": "packing-unpacking",
+    "name": "Packing & Unpacking",
+    "short": "Quality packing material and a trained team for packing at origin and unpacking at destination.",
+    "icon": "box",
+    "schema_type": "Packing and unpacking",
+    "schema_desc": "Professional packing and unpacking using quality materials – bubble wrap, cartons and corner guards.",
+    "includes": [
+      "Item-by-item inventory",
+      "Bubble wrap, foam and carton packing",
+      "Fragile item special packing",
+      "Labelled boxes for easy unpacking",
+      "Unpacking and placement at destination"
+    ],
+    "faqs": [
+      { "q": "What packing materials do you use?", "a": "TODO: answer confirmed by client" },
+      { "q": "Can you pack only specific items?", "a": "TODO: answer confirmed by client" },
+      { "q": "Do you unpack at the destination?", "a": "TODO: answer confirmed by client" }
+    ]
+  },
+  {
+    "slug": "loading-unloading",
+    "name": "Loading & Unloading",
+    "short": "Correct handling and stacking of goods so everything travels safely and arrives in place.",
+    "icon": "dolly",
+    "schema_type": "Loading and unloading",
+    "schema_desc": "Professional loading and unloading of household and commercial goods with proper handling techniques.",
+    "includes": [
+      "Trained labour for heavy furniture",
+      "Proper stacking and securing in the vehicle",
+      "Floor and wall protection",
+      "Safe unloading and placement"
+    ],
+    "faqs": [
+      { "q": "Can I hire just loading and unloading labour?", "a": "TODO: answer confirmed by client" },
+      { "q": "How do you handle heavy furniture like wardrobes?", "a": "TODO: answer confirmed by client" },
+      { "q": "Will you place items in specific rooms?", "a": "TODO: answer confirmed by client" }
+    ]
+  },
+  {
+    "slug": "warehousing-storage",
+    "name": "Warehousing & Storage",
+    "short": "Storage options for household and commercial goods when you need time between moves.",
+    "icon": "warehouse",
+    "schema_type": "Warehousing and storage",
+    "schema_desc": "Short- and long-term storage for household and commercial goods in a secure facility.",
+    "includes": [
+      "Short-term and long-term storage",
+      "Secure, clean storage facility",
+      "Inventory list of stored items",
+      "Flexible pickup scheduling"
+    ],
+    "faqs": [
+      { "q": "How long can I store my goods?", "a": "TODO: answer confirmed by client" },
+      { "q": "Is the storage facility secure?", "a": "TODO: answer confirmed by client" },
+      { "q": "What is the minimum storage period?", "a": "TODO: answer confirmed by client" }
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+<!-- page-meta
+{
+  "title": "Thank You – Quote Request Received | Riddhi Siddhi Packers & Movers",
+  "description": "Thank you for your quote request. Our team will call you back shortly.",
+  "path": "/thank-you/",
+  "og_type": "website",
+  "schema_type": "none",
+  "breadcrumbs": null,
+  "noindex": true
+}
+-->
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>{{> head}}</head>
+<body>
+{{> header}}
+<main id="main-content">
+  <section style="background:var(--cream);padding:100px 0;text-align:center">
+    <div class="wrap" style="max-width:580px">
+      <svg class="ico" style="width:64px;height:64px;color:var(--wa);margin-bottom:20px" aria-hidden="true"><use href="#i-check"/></svg>
+      <h1 style="color:var(--navy);margin-bottom:16px">Thank You! We've Received Your Request.</h1>
+      <p style="font-size:17px;color:var(--body-2);margin-bottom:32px;line-height:1.65">
+        Our team will call you back within the hour to discuss your move and
+        answer any questions. During business hours we respond very quickly.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+        <a href="https://wa.me/{{site.whatsapp}}?text={{site.whatsapp_message_default|url}}"
+           class="btn btn-wa" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a href="/" class="btn btn-line">← Back to Home</a>
+      </div>
+    </div>
+  </section>
+</main>
+{{> footer}}
+{{> mobile-bar}}
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
