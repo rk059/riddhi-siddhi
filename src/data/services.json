@@ -14,9 +14,9 @@
       "Delivery and unpacking at destination"
     ],
     "faqs": [
-      { "q": "How do you pack fragile items?", "a": "TODO: answer confirmed by client" },
-      { "q": "Do you offer door-to-door service?", "a": "TODO: answer confirmed by client" },
-      { "q": "How is furniture protected during transport?", "a": "TODO: answer confirmed by client" }
+      { "q": "How do you pack fragile items?", "a": "Glass, crockery and showpieces are wrapped one by one in bubble wrap, packed upright in strong cartons with padding to fill the gaps, and the cartons are marked as fragile so they are loaded on top and handled with extra care." },
+      { "q": "Do you offer door-to-door service?", "a": "Yes. We pack at your current home, load and transport your goods, and deliver them to your new address, where we unload, place furniture in the rooms you choose and reassemble it." },
+      { "q": "How is furniture protected during transport?", "a": "Furniture is dismantled where needed, wrapped in stretch film with corner guards and protective sheets, and loaded and tied in the vehicle so it does not move or rub against other items during the journey." }
     ]
   },
   {
@@ -34,9 +34,9 @@
       "After-hours or weekend moves available"
     ],
     "faqs": [
-      { "q": "Can you move IT equipment safely?", "a": "TODO: answer confirmed by client" },
-      { "q": "Do you offer weekend or after-hours office moves?", "a": "TODO: answer confirmed by client" },
-      { "q": "How do you minimise business downtime?", "a": "TODO: answer confirmed by client" }
+      { "q": "Can you move IT equipment safely?", "a": "Yes. Computers, monitors, printers and servers are wrapped individually with extra cushioning, packed in labelled cartons and loaded separately from heavy furniture so they do not take any weight in transit." },
+      { "q": "Do you offer weekend or after-hours office moves?", "a": "Yes. Office moves can be scheduled for evenings, weekends or holidays so your team can return to work at the new office with minimal disruption." },
+      { "q": "How do you minimise business downtime?", "a": "We plan the move with you in advance, label every carton and desk by its new location, and move in stages or outside working hours where needed, so each workstation can be set up quickly at the new office." }
     ]
   },
   {
@@ -53,9 +53,9 @@
       "Unloading and placement"
     ],
     "faqs": [
-      { "q": "Can you do a same-day local shift?", "a": "TODO: answer confirmed by client" },
-      { "q": "What areas in Ahmedabad do you cover?", "a": "TODO: answer confirmed by client" },
-      { "q": "How is pricing calculated for local moves?", "a": "TODO: answer confirmed by client" }
+      { "q": "Can you do a same-day local shift?", "a": "Often yes. Many local moves within Ahmedabad can be done on the same or next day, depending on the size of the move and team and vehicle availability. Call us with your date and we will confirm." },
+      { "q": "What areas in Ahmedabad do you cover?", "a": "We cover all of Ahmedabad, including Satellite, Maninagar, Paldi, South Bopal, Shela, Sarkhej, Gota, Chandkheda, Nikol, Vastral, Narol, Vatva and Aslali, as well as Gandhinagar and Sanand." },
+      { "q": "How is pricing calculated for local moves?", "a": "Local move pricing depends on the volume of goods, the distance, floor and lift access at both ends, and the packing required. We give you a clear written quote after a free survey, before any work begins." }
     ]
   },
   {
@@ -72,9 +72,9 @@
       "Transit insurance option"
     ],
     "faqs": [
-      { "q": "Which cities do you move to?", "a": "TODO: answer confirmed by client" },
-      { "q": "How long does an intercity move take?", "a": "TODO: answer confirmed by client" },
-      { "q": "Is transit insurance available?", "a": "TODO: answer confirmed by client" }
+      { "q": "Which cities do you move to?", "a": "We move households and offices from Ahmedabad and Gujarat to cities across India. Tell us your destination when you request a quote and we will confirm the plan and timeline." },
+      { "q": "How long does an intercity move take?", "a": "Transit time depends on the distance and the size of the move. Nearby cities such as Vadodara are often delivered the same or next day, while longer routes take a few days. We confirm the timeline in your written quote." },
+      { "q": "Is transit insurance available?", "a": "Yes, transit insurance is available as an option for domestic relocation. We explain the coverage and cost when we give you your quote." }
     ]
   },
   {
@@ -91,9 +91,9 @@
       "Delivery with final condition check"
     ],
     "faqs": [
-      { "q": "Is my car fully covered during transport?", "a": "TODO: answer confirmed by client" },
-      { "q": "Do you offer enclosed car transport?", "a": "TODO: answer confirmed by client" },
-      { "q": "How do you document the car condition before and after?", "a": "TODO: answer confirmed by client" }
+      { "q": "Is my car fully covered during transport?", "a": "Transit insurance can be arranged for your car on request. We explain the coverage and cost in your quote, and record the condition of the car at pickup and delivery." },
+      { "q": "Do you offer enclosed car transport?", "a": "Yes. Both enclosed and open car carriers are available. Tell us your preference when you request a quote and we will confirm availability for your route and date." },
+      { "q": "How do you document the car condition before and after?", "a": "At pickup we inspect the car with you and note any existing marks or dents in a condition report. At delivery we check the car again against the same report before handing it over." }
     ]
   },
   {
@@ -110,9 +110,9 @@
       "Delivery with condition check"
     ],
     "faqs": [
-      { "q": "Will my bike get scratched during transport?", "a": "TODO: answer confirmed by client" },
-      { "q": "Do I need to drain the fuel before handover?", "a": "TODO: answer confirmed by client" },
-      { "q": "Can you transport a scooter or electric bike?", "a": "TODO: answer confirmed by client" }
+      { "q": "Will my bike get scratched during transport?", "a": "Your bike is wrapped in protective material, and then crated or strapped securely so it cannot move or rub against other items. This protects the paint, mirrors and handlebars during transit." },
+      { "q": "Do I need to drain the fuel before handover?", "a": "The fuel should be brought down to a safe low level before transport. Our team will check this at pickup and guide you on what is needed." },
+      { "q": "Can you transport a scooter or electric bike?", "a": "Yes. We transport scooters as well as motorcycles. For electric two-wheelers, tell us the model when booking so we can plan safe handling of the battery." }
     ]
   },
   {
@@ -130,9 +130,9 @@
       "Unpacking and placement at destination"
     ],
     "faqs": [
-      { "q": "What packing materials do you use?", "a": "TODO: answer confirmed by client" },
-      { "q": "Can you pack only specific items?", "a": "TODO: answer confirmed by client" },
-      { "q": "Do you unpack at the destination?", "a": "TODO: answer confirmed by client" }
+      { "q": "What packing materials do you use?", "a": "We use strong cartons, bubble wrap, foam, stretch film, corner guards and packing tape. Fragile items get extra layers, and every carton is labelled by room." },
+      { "q": "Can you pack only specific items?", "a": "Yes. You can book us to pack only selected items such as the kitchen, fragile goods, electronics or furniture, while you handle the rest yourself." },
+      { "q": "Do you unpack at the destination?", "a": "Yes. On request our team unpacks cartons at your new home, places items in the rooms you choose and takes away the packing material." }
     ]
   },
   {
@@ -149,9 +149,9 @@
       "Safe unloading and placement"
     ],
     "faqs": [
-      { "q": "Can I hire just loading and unloading labour?", "a": "TODO: answer confirmed by client" },
-      { "q": "How do you handle heavy furniture like wardrobes?", "a": "TODO: answer confirmed by client" },
-      { "q": "Will you place items in specific rooms?", "a": "TODO: answer confirmed by client" }
+      { "q": "Can I hire just loading and unloading labour?", "a": "Yes. If you have already packed your goods or arranged your own vehicle, you can book our team only for loading and unloading." },
+      { "q": "How do you handle heavy furniture like wardrobes?", "a": "Heavy furniture is emptied and dismantled where possible, wrapped for protection and carried by trained staff using proper lifting methods. It is loaded and secured in the vehicle so it does not shift." },
+      { "q": "Will you place items in specific rooms?", "a": "Yes. We place cartons and furniture in the rooms you choose at the new address, and reassemble furniture that we dismantled." }
     ]
   },
   {
@@ -168,9 +168,9 @@
       "Flexible pickup scheduling"
     ],
     "faqs": [
-      { "q": "How long can I store my goods?", "a": "TODO: answer confirmed by client" },
-      { "q": "Is the storage facility secure?", "a": "TODO: answer confirmed by client" },
-      { "q": "What is the minimum storage period?", "a": "TODO: answer confirmed by client" }
+      { "q": "How long can I store my goods?", "a": "We offer both short-term and long-term storage. Tell us how long you need and we will quote accordingly." },
+      { "q": "Is the storage facility secure?", "a": "Yes. Goods are kept in a secure, clean storage facility, and you receive an inventory list of everything stored." },
+      { "q": "What is the minimum storage period?", "a": "The minimum period depends on the volume of goods and your needs. Share your requirement with us and we will confirm the terms in your quote." }
     ]
   }
 ]

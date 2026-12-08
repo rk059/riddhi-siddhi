@@ -510,7 +510,7 @@ for (const loc of locations) {
   const pageMeta = parsePageMeta(locTemplate);
   const displayName = loc.type === 'area' ? `${loc.name}, Ahmedabad` : loc.name;
   pageMeta.title       = `Packers and Movers in ${displayName} | Riddhi Siddhi Packers & Movers`;
-  pageMeta.description = `Trusted packers and movers in ${displayName}. Household shifting, office relocation and vehicle transport from Aslali, Ahmedabad. Get a free quote.`;
+  pageMeta.description = `Looking for packers and movers near you in ${displayName}? House shifting, office relocation, car and bike transport with safe packing. Free quote.`;
   pageMeta.path        = `/locations/${loc.slug}/`;
 
   if (loc.type === 'area') {
