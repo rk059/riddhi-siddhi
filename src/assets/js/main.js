@@ -177,6 +177,30 @@
     }
   }
 
+  // ── Gallery filter ───────────────────────────────────────────────────────────
+  var gfBtns = document.querySelectorAll('.gf-btn');
+  if (gfBtns.length) {
+    var galItems = document.querySelectorAll('.gal-item');
+    var galEmpty = document.getElementById('gallery-empty');
+    gfBtns.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute('data-filter');
+        gfBtns.forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        var shown = 0;
+        galItems.forEach(function (item) {
+          var match = filter === 'all' || item.getAttribute('data-cat') === filter;
+          item.hidden = !match;
+          if (match) shown++;
+        });
+        if (galEmpty) galEmpty.hidden = shown > 0;
+      });
+    });
+  }
+
   // ── GA4 (Phase H: add measurement ID) ────────────────────────────────────────
   // Replace 'G-XXXXXXXXXX' with the real GA4 measurement ID before go-live.
   // The GA4 script tag is intentionally not added here until the client's

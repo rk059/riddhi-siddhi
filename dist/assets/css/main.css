@@ -829,3 +829,53 @@ textarea.input { min-height: 110px; resize: vertical; }
 .mbar-wa:hover    { color: var(--wa); filter: brightness(.9); }
 .mbar-quote { background: var(--sun); color: var(--navy); }
 .mbar-quote:hover { background: var(--sun); filter: brightness(1.05); color: var(--navy); }
+
+/* ══════════════════════════════════════════════════════════
+   §5.20  Photos strip + gallery
+   ══════════════════════════════════════════════════════════ */
+.photos-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+@media (max-width: 960px) { .photos-strip { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .photos-strip { grid-template-columns: 1fr; } }
+
+.photo-tile, .gal-item {
+  position: relative; display: block; overflow: hidden; margin: 0;
+  border-radius: 14px; aspect-ratio: 5 / 4; background: var(--cream);
+  box-shadow: 0 6px 20px -10px rgba(0,0,0,.35);
+}
+.photo-tile img, .gal-item img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .4s ease;
+}
+.photo-tile:hover img, .gal-item:hover img { transform: scale(1.06); }
+
+.photo-caption, .gal-item figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 28px 14px 12px; color: var(--white);
+  font-size: 14px; font-weight: 600; line-height: 1.3;
+  background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,0));
+}
+
+.gallery-filters {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  margin: 8px 0 28px;
+}
+.gf-btn {
+  padding: 10px 18px; min-height: 44px; border-radius: 999px;
+  border: 1.5px solid var(--navy); background: var(--white); color: var(--navy);
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.gf-btn:hover { background: var(--cream); }
+.gf-btn.active { background: var(--navy); color: var(--white); }
+.gf-btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px;
+}
+.gal-item[hidden] { display: none; }
+.gallery-empty { text-align: center; padding: 40px 0; color: var(--body-2, #64748b); }
+@media (prefers-reduced-motion: reduce) {
+  .photo-tile img, .gal-item img { transition: none; }
+}

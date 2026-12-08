@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "dist-server",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", "dist", "-p", "4300", "-s"],
+      "runtimeExecutable": "node",
+      "runtimeArgs": [".claude/serve-dist.mjs"],
       "port": 4300
     }
   ]
