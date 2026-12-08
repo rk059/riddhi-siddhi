@@ -135,16 +135,26 @@ const svgSprite = existsSync(spritePath) ? read(spritePath) : '';
 const BASE = site.canonical;
 
 /** Strip fields whose value starts with 'TODO' or equals 'TODO' or contains 'XXXXX' */
+const isPlaceholder = v => typeof v === 'string' && (v.startsWith('TODO') || v.includes('XXXXX'));
+
 function cleanJsonLd(obj) {
-  if (Array.isArray(obj)) return obj.map(cleanJsonLd).filter(v => v !== null);
+  if (Array.isArray(obj)) {
+    const arr = obj.filter(v => !isPlaceholder(v)).map(cleanJsonLd).filter(v => v !== null && v !== undefined);
+    return arr.length ? arr : null;
+  }
   if (obj && typeof obj === 'object') {
     const out = {};
     for (const [k, v] of Object.entries(obj)) {
-      if (typeof v === 'string' && (v.startsWith('TODO') || v.includes('XXXXX'))) continue;
+      if (isPlaceholder(v)) continue;
       const cleaned = cleanJsonLd(v);
       if (cleaned !== null && cleaned !== undefined) out[k] = cleaned;
     }
-    return Object.keys(out).length ? out : null;
+    const keys = Object.keys(out);
+    // A typed node with no remaining properties (e.g. GeoCoordinates with TODO lat/lng) is invalid schema
+    if (!keys.length || (keys.length === 1 && keys[0] === '@type')) return null;
+    // Opening hours are meaningless without both times
+    if (out['@type'] === 'OpeningHoursSpecification' && !(out.opens && out.closes)) return null;
+    return out;
   }
   return obj;
 }
@@ -309,9 +319,22 @@ function buildJsonLd(pageMeta, extraEntities = []) {
     case 'location': {
       const loc = extraEntities[0];
       if (loc) {
+        const url = `${BASE}/locations/${loc.slug}/`;
+        const place = loc.type === 'city'
+          ? { '@type': 'City', 'name': loc.name, 'containedInPlace': { '@type': 'State', 'name': 'Gujarat' } }
+          : { '@type': 'Place', 'name': `${loc.name}, Ahmedabad`, 'containedInPlace': { '@type': 'City', 'name': 'Ahmedabad' } };
+        graph.push({
+          '@type': 'Service',
+          '@id': `${url}#service`,
+          'name': `Packers and Movers in ${place.name}`,
+          'serviceType': 'Packers and movers',
+          'description': loc.intro,
+          'provider': { '@id': `${BASE}/#business` },
+          'areaServed': place,
+          'url': url
+        });
         const wp = buildWebPage(pageMeta);
-        wp.about = { '@id': `${BASE}/#business` };
-        wp.spatialCoverage = { '@type': loc.type === 'city' ? 'City' : 'Place', 'name': loc.name };
+        wp.about = { '@id': `${url}#service` };
         graph.push(wp);
         const faq = buildFaqPage(loc.faqs, pageMeta.path);
         if (faq) graph.push(faq);
@@ -332,6 +355,9 @@ function buildJsonLd(pageMeta, extraEntities = []) {
     }
     case 'webpage':
       graph.push(buildWebPage(pageMeta));
+      break;
+    case 'gallery':
+      graph.push(buildWebPage(pageMeta, 'ImageGallery'));
       break;
     case 'none':
     default:
@@ -509,7 +535,7 @@ for (const loc of locations) {
   // For Phase A we still generate them as placeholders
   const pageMeta = parsePageMeta(locTemplate);
   const displayName = loc.type === 'area' ? `${loc.name}, Ahmedabad` : loc.name;
-  pageMeta.title       = `Packers and Movers in ${displayName} | Riddhi Siddhi Packers & Movers`;
+  pageMeta.title       = `Packers and Movers in ${displayName} | Riddhi Siddhi`;
   pageMeta.description = `Looking for packers and movers near you in ${displayName}? House shifting, office relocation, car and bike transport with safe packing. Free quote.`;
   pageMeta.path        = `/locations/${loc.slug}/`;
 
@@ -545,6 +571,36 @@ ${sitemapEntries.map(e => `  <url>
 `;
 write(join(dist, 'sitemap.xml'), sitemapXml);
 console.log('\n  ✓ sitemap.xml');
+
+// ─── llms.txt (summary for AI search engines; only confirmed facts) ──────────
+
+const cities = locations.filter(l => l.type === 'city');
+const areas  = locations.filter(l => l.type === 'area');
+const llms = `# ${site.name}
+
+> Packers and movers based at ${site.address_full}. Household shifting, office relocation, car and bike transport, packing, loading and storage across Ahmedabad and Gujarat.
+
+- Phone / WhatsApp: ${site.phone_display}
+- Office: ${site.address_full}
+- Service areas are covered from this one office; locations listed below are service areas, not branches.
+- Free survey and written quote before every move: ${BASE}/get-free-quote/
+
+## Services
+${services.map(s => `- [${s.name}](${BASE}/services/${s.slug}/): ${s.short}`).join('\n')}
+
+## Cities served
+${cities.map(l => `- [Packers and movers in ${l.name}](${BASE}/locations/${l.slug}/)`).join('\n')}
+
+## Ahmedabad areas served
+${areas.map(l => `- [Packers and movers in ${l.name}, Ahmedabad](${BASE}/locations/${l.slug}/)`).join('\n')}
+
+## Company
+- [About us](${BASE}/about-us/)
+- [Photo gallery of real moves](${BASE}/gallery/)
+- [Contact](${BASE}/contact-us/)
+`;
+write(join(dist, 'llms.txt'), llms);
+console.log('  ✓ llms.txt');
 
 // ─── Copy assets and public ───────────────────────────────────────────────────
 
