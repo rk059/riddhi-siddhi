@@ -594,6 +594,9 @@ ${cities.map(l => `- [Packers and movers in ${l.name}](${BASE}/locations/${l.slu
 ## Ahmedabad areas served
 ${areas.map(l => `- [Packers and movers in ${l.name}, Ahmedabad](${BASE}/locations/${l.slug}/)`).join('\n')}
 
+## Guides
+- [What decides packers and movers charges in Ahmedabad](${BASE}/packers-and-movers-charges-ahmedabad/)
+
 ## Company
 - [About us](${BASE}/about-us/)
 - [Photo gallery of real moves](${BASE}/gallery/)
