@@ -766,6 +766,14 @@ textarea.input { min-height: 110px; resize: vertical; }
   display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 34px;
 }
 .footer-brand p.footer-tagline { color: var(--navy-100); margin-top: 14px; font-size: 14px; }
+.footer-social { display: flex; gap: 10px; margin-top: 16px; padding: 0; list-style: none; }
+.footer-social a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,.08); color: var(--white); transition: background var(--t-fast);
+}
+.footer-social a:hover { background: var(--red); color: var(--white); }
+.footer-social .ico { width: 20px; height: 20px; }
 .footer-heading { color: var(--white); font-family: var(--font-head); font-weight: 600; font-size: 15px; margin-bottom: 14px; }
 .footer-links { display: grid; gap: 8px; }
 .footer-links a { color: var(--navy-100); transition: color var(--t-fast); }
