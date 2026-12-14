@@ -663,6 +663,22 @@ textarea.input { min-height: 110px; resize: vertical; }
 .reviews-section { background: var(--white); }
 .review-card .stars { font-size: 18px; letter-spacing: 1px; }
 .review-card blockquote footer { margin-top: 4px; }
+.review-text { position: relative; }
+.review-text p { line-height: 1.6; margin: 0 0 .6em; }
+.review-text.is-clamped { max-height: 6.4em; overflow: hidden; } /* about 4 lines */
+.review-text.is-clamped::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.2em;
+  background: linear-gradient(rgba(255,255,255,0), var(--cream)); pointer-events: none;
+}
+.review-more {
+  background: none; border: 0; padding: 4px 0; margin: 0 0 12px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 700; color: var(--red);
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.review-more::after { content: "▾"; font-size: 12px; transition: transform .2s ease; }
+.review-more[aria-expanded="true"]::after { transform: rotate(180deg); }
+.review-more:hover { text-decoration: underline; }
+.review-more:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 4px; }
 .review-card blockquote footer small + small { margin-top: 2px; }
 .review-empty {
   grid-column: 1 / -1; text-align: center; background: var(--cream);

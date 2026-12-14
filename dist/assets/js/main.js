@@ -201,6 +201,26 @@
     });
   }
 
+  // ── Review cards: "Read more" for long reviews ─────────────────────────────────
+  // Full text stays in the HTML (indexable); only the visible height is capped.
+  document.querySelectorAll('.review-text').forEach(function (box, i) {
+    box.classList.add('is-clamped');
+    if (box.scrollHeight <= box.clientHeight + 4) { box.classList.remove('is-clamped'); return; }
+    box.id = box.id || 'review-text-' + i;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'review-more';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', box.id);
+    btn.textContent = 'Read more';
+    btn.addEventListener('click', function () {
+      var open = box.classList.toggle('is-clamped') === false;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Read less' : 'Read more';
+    });
+    box.insertAdjacentElement('afterend', btn);
+  });
+
   // ── Review form (/reviews/) → POST /api/reviews ───────────────────────────────
   var reviewForm = document.getElementById('review-form');
   if (reviewForm) {
