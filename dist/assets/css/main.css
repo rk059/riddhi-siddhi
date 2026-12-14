@@ -677,23 +677,95 @@ textarea.input { min-height: 110px; resize: vertical; }
 .review-summary .stars { margin: 0; font-size: 20px; }
 .review-avg { font-family: var(--font-head); font-weight: 800; font-size: 28px; color: var(--navy); }
 .review-form { margin: 0 auto; }
+.review-form .form-row { gap: 14px; }
 .review-form .form-field { margin-bottom: 14px; }
-.review-form textarea.input { resize: vertical; min-height: 120px; font: inherit; }
+.review-form .input { font-size: 16px; } /* 16px stops iOS zooming into fields */
+.review-form textarea.input { resize: vertical; min-height: 130px; font: inherit; font-size: 16px; line-height: 1.55; }
 .rv-label { display: block; font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
-.star-input { border: 0; padding: 0; margin: 0 0 16px; }
-.star-input legend { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
-.star-input-row { display: inline-flex; flex-direction: row-reverse; gap: 4px; }
-.star-input-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.star-input-row label { font-size: 36px; line-height: 1; color: var(--line); cursor: pointer; transition: color var(--t-fast), transform var(--t-fast); }
-.star-input-row label:hover,
-.star-input-row label:hover ~ label,
-.star-input-row input:checked ~ label { color: var(--sun); }
-.star-input-row label:hover { transform: scale(1.1); }
-.star-input-row input:focus-visible + label { outline: 3px solid var(--navy); outline-offset: 2px; border-radius: 4px; }
-.review-msg { min-height: 1.4em; font-weight: 600; margin: 4px 0 12px; }
+
+/* Star picker */
+.star-input {
+  border: 0; margin: 0 0 22px; padding: 18px 12px 14px;
+  background: var(--cream); border-radius: 18px; text-align: center;
+}
+.star-input legend {
+  float: left; width: 100%; /* keeps the legend inside the padded box */
+  font-family: var(--font-head); font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 10px;
+}
+.star-input-row { clear: both; display: inline-flex; flex-direction: row-reverse; gap: 6px; }
+.star-input-row input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.star-input-row label {
+  position: relative; display: grid; place-items: center;
+  width: 52px; height: 52px; cursor: pointer; border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.star-input-row svg {
+  width: 44px; height: 44px; fill: #E5E7EB; stroke: #D1D5DB; stroke-width: 1; stroke-linejoin: round;
+  transition: fill .25s ease, stroke .25s ease, transform .25s cubic-bezier(.34,1.56,.64,1);
+  transition-delay: calc((var(--i) - 1) * 45ms); /* lower stars fill first, left to right */
+}
+/* Sparkle ring behind the chosen star */
+.star-input-row label::after {
+  content: ""; position: absolute; inset: 4px; border-radius: 50%;
+  border: 3px solid var(--sun); opacity: 0; transform: scale(.4); pointer-events: none;
+}
+.star-input-row input:checked ~ label svg { fill: var(--sun); stroke: #F59E0B; }
+.star-input-row label.pop svg { animation: star-pop .55s cubic-bezier(.34,1.56,.64,1); }
+.star-input-row label.pop::after { animation: star-ring .6s ease-out; }
+@media (hover: hover) {
+  .star-input-row:hover label svg { fill: #E5E7EB; stroke: #D1D5DB; transition-delay: 0s; }
+  .star-input-row label:hover svg,
+  .star-input-row label:hover ~ label svg { fill: var(--sun); stroke: #F59E0B; transition-delay: 0s; }
+  .star-input-row label:hover svg { transform: scale(1.12); }
+}
+.star-input-row input:focus-visible + label { outline: 3px solid var(--navy); outline-offset: 1px; }
+@keyframes star-pop {
+  0% { transform: scale(1) rotate(0); }
+  35% { transform: scale(1.45) rotate(-12deg); }
+  65% { transform: scale(.92) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes star-ring {
+  0% { opacity: .9; transform: scale(.4); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+.star-caption {
+  min-height: 1.5em; margin: 8px 0 0; font-weight: 700; font-size: 15px; color: var(--muted);
+}
+.star-caption.is-set { color: var(--navy); animation: caption-in .35s ease-out; }
+.star-caption[data-r="1"], .star-caption[data-r="2"] { color: var(--red); }
+.star-caption[data-r="5"] { color: #B45309; }
+@keyframes caption-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.review-msg { min-height: 1.4em; font-weight: 600; margin: 4px 0 12px; border-radius: 12px; }
 .review-msg.is-error { color: var(--red); }
 .review-msg.is-ok { color: #15803D; }
+.review-msg.is-done {
+  background: #ECFDF5; border: 1px solid #A7F3D0; padding: 14px 16px; text-align: center;
+  animation: caption-in .4s ease-out;
+}
+.review-form.is-shake { animation: form-shake .4s ease; }
+@keyframes form-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .review-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; text-align: center; }
+
+@media (max-width: 640px) {
+  .reviews-section { padding-top: 32px; padding-bottom: 40px; }
+  .review-form.qform { padding: 22px 16px; border-radius: 18px; }
+  .review-form .qform-title { font-size: 22px; }
+  .star-input { padding: 14px 6px 12px; }
+  .star-input-row { gap: 2px; }
+  .star-input-row label { width: 48px; height: 48px; }
+  .star-input-row svg { width: 40px; height: 40px; }
+  .reviews-actions .btn { flex: 1 1 100%; }
+}
+@media (max-width: 360px) {
+  .star-input-row label { width: 44px; height: 44px; }
+  .star-input-row svg { width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star-input-row svg, .star-caption.is-set, .review-msg.is-done { transition: none; animation: none; }
+  .star-input-row label.pop svg, .star-input-row label.pop::after, .review-form.is-shake { animation: none; }
+}
 
 /* ══════════════════════════════════════════════════════════
    §5.13  FAQ accordion

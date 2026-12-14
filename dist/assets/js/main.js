@@ -205,20 +205,39 @@
   var reviewForm = document.getElementById('review-form');
   if (reviewForm) {
     var reviewMsg = document.getElementById('review-msg');
-    var showMsg = function (text, ok) {
+    var caption = document.getElementById('rv-caption');
+    var restart = function (el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+    var showMsg = function (text, kind) {
       reviewMsg.textContent = text;
-      reviewMsg.className = 'review-msg ' + (ok ? 'is-ok' : 'is-error');
+      reviewMsg.className = 'review-msg is-' + kind;
     };
+    var fail = function (text, focusEl) {
+      showMsg(text, 'error');
+      restart(reviewForm, 'is-shake');
+      if (focusEl) focusEl.focus();
+    };
+
+    reviewForm.querySelectorAll('input[name="rating"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        var label = reviewForm.querySelector('label[for="' + radio.id + '"]');
+        if (label) restart(label, 'pop');
+        caption.textContent = radio.getAttribute('data-word') + (radio.value === '5' ? '!' : '');
+        caption.setAttribute('data-r', radio.value);
+        restart(caption, 'is-set');
+        if (reviewMsg.classList.contains('is-error')) showMsg('', 'ok');
+      });
+    });
+
     reviewForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var data = {};
       new FormData(reviewForm).forEach(function (v, k) { data[k] = v; });
-      if (!data.rating) return showMsg('Please choose a star rating.', false);
-      if (!data.name || data.name.trim().length < 2) return showMsg('Please enter your name.', false);
-      if (!data.text || data.text.trim().length < 15) return showMsg('Please write at least a few words about your move.', false);
+      if (!data.rating) return fail('Please choose a star rating.', reviewForm.querySelector('input[name="rating"]'));
+      if (!data.name || data.name.trim().length < 2) return fail('Please enter your name.', document.getElementById('rv-name'));
+      if (!data.text || data.text.trim().length < 15) return fail('Please write at least a few words about your move.', document.getElementById('rv-text'));
       var btn = reviewForm.querySelector('button[type="submit"]');
       btn.disabled = true;
-      showMsg('Sending…', true);
+      showMsg('Sending…', 'ok');
       fetch('/api/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -226,12 +245,16 @@
       }).then(function (r) { return r.json(); }).then(function (res) {
         if (res.ok) {
           reviewForm.reset();
-          showMsg('Thank you! Your review has been received and will appear here after a quick check.', true);
+          caption.textContent = 'Tap a star to rate';
+          caption.removeAttribute('data-r');
+          caption.classList.remove('is-set');
+          showMsg('Thank you! Your review has been received and will appear on this page after a quick check.', 'done');
+          reviewMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else {
-          showMsg(res.error || 'Something went wrong. Please try again.', false);
+          fail(res.error || 'Something went wrong. Please try again.');
         }
       }).catch(function () {
-        showMsg('Could not send your review. Please check your connection and try again.', false);
+        fail('Could not send your review. Please check your connection and try again.');
       }).then(function () { btn.disabled = false; });
     });
   }

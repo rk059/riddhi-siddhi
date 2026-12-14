@@ -316,7 +316,6 @@
           </div>
         </li>
         <li><a href="/gallery/" class="nav-link">Gallery</a></li>
-        <li><a href="/reviews/" class="nav-link">Reviews</a></li>
         <li><a href="/contact-us/" class="nav-link">Contact Us</a></li>
       </ul>
     </nav>
@@ -408,14 +407,15 @@
         </div>
 
         <fieldset class="star-input">
-          <legend>Your rating <span aria-hidden="true">*</span></legend>
+          <legend>How was your move? <span aria-hidden="true">*</span></legend>
           <div class="star-input-row">
-            <input type="radio" name="rating" id="rv-5" value="5"><label for="rv-5" title="5 stars – Excellent"><span class="sr-only">5 stars</span>★</label>
-            <input type="radio" name="rating" id="rv-4" value="4"><label for="rv-4" title="4 stars – Good"><span class="sr-only">4 stars</span>★</label>
-            <input type="radio" name="rating" id="rv-3" value="3"><label for="rv-3" title="3 stars – Average"><span class="sr-only">3 stars</span>★</label>
-            <input type="radio" name="rating" id="rv-2" value="2"><label for="rv-2" title="2 stars – Poor"><span class="sr-only">2 stars</span>★</label>
-            <input type="radio" name="rating" id="rv-1" value="1"><label for="rv-1" title="1 star – Very poor"><span class="sr-only">1 star</span>★</label>
+            <input type="radio" name="rating" id="rv-5" value="5" data-word="Excellent"><label for="rv-5" style="--i:5" title="5 stars – Excellent"><span class="sr-only">5 stars – Excellent</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></label>
+            <input type="radio" name="rating" id="rv-4" value="4" data-word="Good"><label for="rv-4" style="--i:4" title="4 stars – Good"><span class="sr-only">4 stars – Good</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></label>
+            <input type="radio" name="rating" id="rv-3" value="3" data-word="Average"><label for="rv-3" style="--i:3" title="3 stars – Average"><span class="sr-only">3 stars – Average</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></label>
+            <input type="radio" name="rating" id="rv-2" value="2" data-word="Poor"><label for="rv-2" style="--i:2" title="2 stars – Poor"><span class="sr-only">2 stars – Poor</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></label>
+            <input type="radio" name="rating" id="rv-1" value="1" data-word="Very poor"><label for="rv-1" style="--i:1" title="1 star – Very poor"><span class="sr-only">1 star – Very poor</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></label>
           </div>
+          <p class="star-caption" id="rv-caption" aria-live="polite">Tap a star to rate</p>
         </fieldset>
 
         <div class="form-row">
