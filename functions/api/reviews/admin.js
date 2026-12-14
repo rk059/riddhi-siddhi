@@ -5,8 +5,9 @@
 import { json, getApproved, MAX_APPROVED } from '../../../lib/reviews.js';
 
 function authorised(request, env) {
-  const given = request.headers.get('x-admin-key') || '';
-  const want = env.ADMIN_KEY || '';
+  const given = (request.headers.get('x-admin-key') || '').trim();
+  // Trim: a secret piped in from a shell can carry a trailing newline.
+  const want = (env.ADMIN_KEY || '').trim();
   if (!want || given.length !== want.length) return false;
   let diff = 0;
   for (let i = 0; i < want.length; i++) diff |= given.charCodeAt(i) ^ want.charCodeAt(i);
