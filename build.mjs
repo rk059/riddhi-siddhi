@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, copyFileSync, existsSync } from 'fs';
 import { join, dirname, relative, extname } from 'path';
 import { fileURLToPath } from 'url';
+import { createHash } from 'crypto';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const src   = join(__dir, 'src');
@@ -619,6 +620,25 @@ if (existsSync(pub)) {
       console.log(`  ✓ ${f}`);
     }
   }
+}
+
+// ─── Cache-busting ────────────────────────────────────────────────────────────
+// /assets/* is cached for a year (immutable) by browsers and Cloudflare, so the
+// CSS/JS links carry a content hash: any change gets a new URL and is fetched fresh.
+{
+  const versioned = ['/assets/css/main.css', '/assets/js/main.js'].map(url => {
+    const body = readFileSync(join(dist, url));
+    return { url, v: createHash('sha256').update(body).digest('hex').slice(0, 10) };
+  });
+  let n = 0;
+  for (const file of walk(dist)) {
+    if (extname(file) !== '.html') continue;
+    let html = readFileSync(file, 'utf8');
+    const before = html;
+    for (const { url, v } of versioned) html = html.split(`"${url}"`).join(`"${url}?v=${v}"`);
+    if (html !== before) { writeFileSync(file, html); n++; }
+  }
+  console.log(`  ✓ cache-busted CSS/JS links in ${n} pages`);
 }
 
 console.log('\nBuild complete. Output in dist/');
