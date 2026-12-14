@@ -1,0 +1,7 @@
+# Local-only files
+.wrangler/
+.admin-key.local.txt
+node_modules/
+# WhatsApp originals (job-XX.jpg copies are the ones used)
+src/assets/img/WhatsApp*
+dist/assets/img/WhatsApp*

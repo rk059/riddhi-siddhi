@@ -451,6 +451,7 @@
           </div>
         </li>
         <li><a href="/gallery/" class="nav-link">Gallery</a></li>
+        <li><a href="/reviews/" class="nav-link">Reviews</a></li>
         <li><a href="/contact-us/" class="nav-link">Contact Us</a></li>
       </ul>
     </nav>
@@ -640,7 +641,7 @@
         <a href="tel:+918569875611" class="band-item">
           <div class="band-icon"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></div>
           <div>
-            <span class="band-label">Call us free</span>
+            <span class="band-label">Call Anil Kumar</span>
             <strong class="band-value">+91 85698 75611</strong>
           </div>
         </a>
@@ -656,7 +657,7 @@
           <div class="band-icon"><svg class="ico" aria-hidden="true"><use href="#i-pinpath"/></svg></div>
           <div>
             <span class="band-label">Our office</span>
-            <strong class="band-value">Aslali Circle, Ahmedabad</strong>
+            <strong class="band-value">Bijal Business Centre, Aslali Circle, Ahmedabad</strong>
           </div>
         </a>
       </div>
@@ -782,7 +783,7 @@
           <span class="pill">About Us</span>
           <h2 id="why-heading">Why Families and Businesses Choose Us</h2>
           <p style="color:var(--body-2);margin:14px 0 24px;font-size:17px;line-height:1.65">
-            We are Riddhi Siddhi Packers &amp; Movers, based at Aslali Circle, Ahmedabad.
+            We are Riddhi Siddhi Packers &amp; Movers, based at Bijal Business Centre, Aslali Circle, Ahmedabad.
             Our trained team handles household goods, office equipment and vehicles with the same
             care we would give our own belongings. Every move is planned, every item is packed
             properly, and we keep you informed at every step.
@@ -985,29 +986,27 @@
   </section>
 
   <!-- ══════════════════════════════════════════════════════
-       TESTIMONIALS (placeholder – awaiting real reviews)
+       CUSTOMER REVIEWS – genuine reviews submitted on /reviews/ and
+       approved in /review-admin/. Inserted server-side by functions/_middleware.js
        ══════════════════════════════════════════════════════ -->
-  <!--
-  <section aria-labelledby="reviews-heading">
+  <section class="reviews-section" aria-labelledby="reviews-heading">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <span class="pill">Customer Reviews</span>
         <h2 id="reviews-heading">What Our Customers Say</h2>
+        <div data-reviews-summary></div>
       </div>
-      <div class="tst-grid">
-        <div class="tst-card">
-          <span class="placeholder-tag">Placeholder – replace with real review</span>
-          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote>
-            <p>"TODO: Real customer review – supplied by client with permission."</p>
-            <b>TODO: Customer Name</b>
-            <small>TODO: Move description</small>
-          </blockquote>
+      <div class="tst-grid" data-reviews="6">
+        <div class="review-empty">
+          <p>Moved with us recently? Your feedback helps other families in Ahmedabad choose the right movers.</p>
         </div>
+      </div>
+      <div class="reviews-actions">
+        <a href="/reviews/#write" class="btn btn-red">Write a Review</a>
+        <a href="/reviews/" class="btn btn-line">Read All Reviews</a>
       </div>
     </div>
   </section>
-  -->
 
   <!-- ══════════════════════════════════════════════════════
        FAQ
@@ -1278,6 +1277,7 @@
         <li><a href="/services/">Our Services</a></li>
         <li><a href="/locations/">Our Locations</a></li>
         <li><a href="/gallery/">Gallery</a></li>
+        <li><a href="/reviews/">Customer Reviews</a></li>
         <li><a href="/contact-us/">Contact Us</a></li>
         <li><a href="/get-free-quote/">Get a Free Quote</a></li>
         <li><a href="/packers-and-movers-charges-ahmedabad/">Moving Charges Guide</a></li>

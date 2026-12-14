@@ -1,0 +1,9 @@
+# Cloudflare Pages config (direct upload: npx wrangler pages deploy)
+name = "riddhi-siddhi"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"
+
+# Customer reviews (pending + approved). Admin key is the ADMIN_KEY Pages secret.
+[[kv_namespaces]]
+binding = "REVIEWS"
+id = "36f0d092d9f04d0199f23985704fd580"

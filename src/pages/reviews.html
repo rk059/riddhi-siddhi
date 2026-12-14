@@ -1,0 +1,123 @@
+<!-- page-meta
+{
+  "title": "Customer Reviews | Riddhi Siddhi Packers & Movers Ahmedabad",
+  "description": "Read reviews from customers who moved with Riddhi Siddhi Packers & Movers in Ahmedabad, or share your own experience of our packing and moving service.",
+  "path": "/reviews/",
+  "og_type": "website",
+  "schema_type": "webpage",
+  "breadcrumbs": [
+    {"name":"Home","url":"/"},
+    {"name":"Reviews","url":null}
+  ],
+  "noindex": false
+}
+-->
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>{{> head}}</head>
+<body>
+{{> header}}
+<main id="main-content">
+  {{> breadcrumb}}
+
+  <!-- ══ PAGE HEADER ═══════════════════════════════════════ -->
+  <section class="page-header" aria-labelledby="reviews-h1">
+    <div class="wrap">
+      <div class="page-header-inner no-form">
+        <span class="pill">Customer Reviews</span>
+        <h1 id="reviews-h1">Reviews from Our Customers</h1>
+        <p class="lead">
+          Honest feedback from families and businesses who moved with Riddhi Siddhi
+          Packers &amp; Movers in Ahmedabad and across Gujarat.
+        </p>
+        <div data-reviews-summary></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ REVIEW LIST (inserted server-side by functions/_middleware.js) ══ -->
+  <section aria-label="Customer reviews">
+    <div class="wrap">
+      <div class="tst-grid" data-reviews="200">
+        <div class="review-empty">
+          <p><b>No reviews yet.</b> Moved with us recently? Be the first to share your experience below.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WRITE A REVIEW ════════════════════════════════════ -->
+  <section class="reviews-section" id="write" aria-labelledby="write-h2">
+    <div class="wrap" style="max-width:640px">
+      <form class="qform review-form" id="review-form" action="/api/reviews" method="POST" novalidate>
+        <h2 class="qform-title" id="write-h2">Write a Review</h2>
+        <p class="qform-sub">Tell other customers how your move went. Reviews appear on this page after a quick check by our team.</p>
+
+        <!-- Honeypot anti-spam: real visitors never see or fill this -->
+        <div class="sr-only" aria-hidden="true">
+          <label for="rv-website">Website</label>
+          <input id="rv-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <fieldset class="star-input">
+          <legend>Your rating <span aria-hidden="true">*</span></legend>
+          <div class="star-input-row">
+            <input type="radio" name="rating" id="rv-5" value="5"><label for="rv-5" title="5 stars – Excellent"><span class="sr-only">5 stars</span>★</label>
+            <input type="radio" name="rating" id="rv-4" value="4"><label for="rv-4" title="4 stars – Good"><span class="sr-only">4 stars</span>★</label>
+            <input type="radio" name="rating" id="rv-3" value="3"><label for="rv-3" title="3 stars – Average"><span class="sr-only">3 stars</span>★</label>
+            <input type="radio" name="rating" id="rv-2" value="2"><label for="rv-2" title="2 stars – Poor"><span class="sr-only">2 stars</span>★</label>
+            <input type="radio" name="rating" id="rv-1" value="1"><label for="rv-1" title="1 star – Very poor"><span class="sr-only">1 star</span>★</label>
+          </div>
+        </fieldset>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="rv-name" class="rv-label">Your name *</label>
+            <input class="input" id="rv-name" name="name" type="text" maxlength="60" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="rv-area" class="rv-label">Area / city</label>
+            <input class="input" id="rv-area" name="area" type="text" maxlength="60" placeholder="e.g. Maninagar, Ahmedabad">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="rv-service" class="rv-label">Service used</label>
+            <select class="input" id="rv-service" name="service">
+              <option value="">Choose…</option>
+              <option>House shifting</option>
+              <option>Office relocation</option>
+              <option>Car transport</option>
+              <option>Bike transport</option>
+              <option>Local shifting</option>
+              <option>Intercity move</option>
+              <option>Packing only</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="rv-phone" class="rv-label">Mobile (not published)</label>
+            <input class="input" id="rv-phone" name="phone" type="tel" maxlength="15" inputmode="tel" autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="rv-text" class="rv-label">Your review *</label>
+          <textarea class="input" id="rv-text" name="text" rows="5" maxlength="1000" required
+            placeholder="How was the packing, the team and the delivery?"></textarea>
+        </div>
+
+        <p class="review-msg" id="review-msg" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-red btn-full">Submit Review</button>
+        <p class="review-note">Your mobile number is only used to confirm you are a real customer and is never shown on the website.</p>
+      </form>
+    </div>
+  </section>
+</main>
+{{> footer}}
+{{> mobile-bar}}
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

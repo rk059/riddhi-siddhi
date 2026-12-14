@@ -201,6 +201,41 @@
     });
   }
 
+  // ── Review form (/reviews/) → POST /api/reviews ───────────────────────────────
+  var reviewForm = document.getElementById('review-form');
+  if (reviewForm) {
+    var reviewMsg = document.getElementById('review-msg');
+    var showMsg = function (text, ok) {
+      reviewMsg.textContent = text;
+      reviewMsg.className = 'review-msg ' + (ok ? 'is-ok' : 'is-error');
+    };
+    reviewForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = {};
+      new FormData(reviewForm).forEach(function (v, k) { data[k] = v; });
+      if (!data.rating) return showMsg('Please choose a star rating.', false);
+      if (!data.name || data.name.trim().length < 2) return showMsg('Please enter your name.', false);
+      if (!data.text || data.text.trim().length < 15) return showMsg('Please write at least a few words about your move.', false);
+      var btn = reviewForm.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      showMsg('Sending…', true);
+      fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (res.ok) {
+          reviewForm.reset();
+          showMsg('Thank you! Your review has been received and will appear here after a quick check.', true);
+        } else {
+          showMsg(res.error || 'Something went wrong. Please try again.', false);
+        }
+      }).catch(function () {
+        showMsg('Could not send your review. Please check your connection and try again.', false);
+      }).then(function () { btn.disabled = false; });
+    });
+  }
+
   // ── GA4 (Phase H: add measurement ID) ────────────────────────────────────────
   // Replace 'G-XXXXXXXXXX' with the real GA4 measurement ID before go-live.
   // The GA4 script tag is intentionally not added here until the client's

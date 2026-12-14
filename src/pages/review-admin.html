@@ -1,0 +1,123 @@
+<!-- page-meta
+{
+  "title": "Review Approval | Riddhi Siddhi Packers & Movers",
+  "description": "Private page for approving customer reviews.",
+  "path": "/review-admin/",
+  "og_type": "website",
+  "schema_type": "none",
+  "breadcrumbs": null,
+  "noindex": true
+}
+-->
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>{{> head}}
+<style>
+  .ra-wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+  .ra-login { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 28px; }
+  .ra-login .input { flex: 1 1 260px; }
+  .ra-card { background: var(--cream); border-radius: 16px; padding: 20px; margin-bottom: 14px; }
+  .ra-card .stars { margin-bottom: 6px; }
+  .ra-meta { font-size: 13px; color: var(--muted); margin: 6px 0 12px; }
+  .ra-text { white-space: pre-wrap; color: var(--body-2); margin: 0 0 12px; }
+  .ra-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ra-btns .btn { padding: 8px 18px; font-size: 14px; }
+  .ra-status { font-weight: 600; min-height: 1.4em; }
+  .ra-empty { color: var(--muted); }
+  #ra-panel h2 { margin: 28px 0 12px; font-size: 22px; }
+</style>
+</head>
+<body>
+<main id="main-content" class="ra-wrap">
+  <h1 style="font-size:28px;color:var(--navy)">Customer Review Approval</h1>
+  <p>New reviews from the website wait here. <b>Approve</b> publishes a review on the homepage and the Reviews page. <b>Reject</b> deletes it.</p>
+
+  <form class="ra-login" id="ra-login">
+    <label for="ra-key" class="sr-only">Admin key</label>
+    <input class="input" id="ra-key" type="password" placeholder="Admin key" autocomplete="current-password" required>
+    <button class="btn btn-red" type="submit">Open</button>
+  </form>
+  <p class="ra-status" id="ra-status" role="status" aria-live="polite"></p>
+
+  <div id="ra-panel" hidden>
+    <h2>Waiting for approval (<span id="ra-pending-count">0</span>)</h2>
+    <div id="ra-pending"></div>
+    <h2>Published (<span id="ra-approved-count">0</span>)</h2>
+    <div id="ra-approved"></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var key = sessionStorage.getItem('rs-admin-key') || '';
+  var statusEl = document.getElementById('ra-status');
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function stars(n) { return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
+  function when(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }); }
+
+  function api(method, body) {
+    return fetch('/api/reviews/admin', {
+      method: method,
+      headers: { 'x-admin-key': key, 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) {
+      return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || ('Error ' + r.status)); return j; });
+    });
+  }
+
+  function card(r, actions) {
+    var meta = [r.service, r.area, r.phone ? 'Mobile: ' + r.phone : '', 'Sent ' + when(r.date)].filter(Boolean).map(esc).join(' · ');
+    var btns = actions.map(function (a) {
+      return '<button type="button" class="btn ' + a.cls + '" data-action="' + a.action + '" data-id="' + esc(r.id) + '">' + a.label + '</button>';
+    }).join('');
+    return '<div class="ra-card"><div class="stars" aria-label="' + r.rating + ' stars">' + stars(r.rating) + '</div>' +
+      '<b>' + esc(r.name) + '</b><div class="ra-meta">' + meta + '</div>' +
+      '<p class="ra-text">' + esc(r.text) + '</p><div class="ra-btns">' + btns + '</div></div>';
+  }
+
+  function load() {
+    statusEl.textContent = 'Loading…';
+    api('GET').then(function (d) {
+      sessionStorage.setItem('rs-admin-key', key);
+      document.getElementById('ra-panel').hidden = false;
+      document.getElementById('ra-login').hidden = true;
+      document.getElementById('ra-pending-count').textContent = d.pending.length;
+      document.getElementById('ra-approved-count').textContent = d.approved.length;
+      document.getElementById('ra-pending').innerHTML = d.pending.length
+        ? d.pending.map(function (r) { return card(r, [
+            { action: 'approve', label: 'Approve', cls: 'btn-wa' },
+            { action: 'reject', label: 'Reject', cls: 'btn-line' }]); }).join('')
+        : '<p class="ra-empty">No new reviews.</p>';
+      document.getElementById('ra-approved').innerHTML = d.approved.length
+        ? d.approved.map(function (r) { return card(r, [{ action: 'delete', label: 'Remove from website', cls: 'btn-line' }]); }).join('')
+        : '<p class="ra-empty">Nothing published yet.</p>';
+      statusEl.textContent = '';
+    }).catch(function (e) {
+      sessionStorage.removeItem('rs-admin-key');
+      document.getElementById('ra-login').hidden = false;
+      statusEl.textContent = e.message;
+    });
+  }
+
+  document.getElementById('ra-login').addEventListener('submit', function (e) {
+    e.preventDefault();
+    key = document.getElementById('ra-key').value.trim();
+    load();
+  });
+
+  document.getElementById('ra-panel').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-action]');
+    if (!b) return;
+    var action = b.getAttribute('data-action');
+    if ((action === 'reject' || action === 'delete') && !confirm(action === 'reject' ? 'Delete this review?' : 'Remove this review from the website?')) return;
+    b.disabled = true;
+    api('POST', { action: action, id: b.getAttribute('data-id') }).then(load).catch(function (err) {
+      statusEl.textContent = err.message; b.disabled = false;
+    });
+  });
+
+  if (key) load();
+})();
+</script>
+</body>
+</html>

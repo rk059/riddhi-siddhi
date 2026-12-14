@@ -659,6 +659,42 @@ textarea.input { min-height: 110px; resize: vertical; }
 @media (max-width: 1024px) { .tst-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px)  { .tst-grid { grid-template-columns: 1fr; } }
 
+/* §5.12a  Customer reviews (live, server-rendered) */
+.reviews-section { background: var(--white); }
+.review-card .stars { font-size: 18px; letter-spacing: 1px; }
+.review-card blockquote footer { margin-top: 4px; }
+.review-card blockquote footer small + small { margin-top: 2px; }
+.review-empty {
+  grid-column: 1 / -1; text-align: center; background: var(--cream);
+  border: 2px dashed var(--line); border-radius: 20px; padding: 32px 24px;
+}
+.review-empty p { color: var(--body-2); margin: 0; }
+.reviews-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+.review-summary {
+  display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 10px; margin-top: 14px; color: var(--body-2); font-size: 15px;
+}
+.review-summary .stars { margin: 0; font-size: 20px; }
+.review-avg { font-family: var(--font-head); font-weight: 800; font-size: 28px; color: var(--navy); }
+.review-form { margin: 0 auto; }
+.review-form .form-field { margin-bottom: 14px; }
+.review-form textarea.input { resize: vertical; min-height: 120px; font: inherit; }
+.rv-label { display: block; font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.star-input { border: 0; padding: 0; margin: 0 0 16px; }
+.star-input legend { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.star-input-row { display: inline-flex; flex-direction: row-reverse; gap: 4px; }
+.star-input-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.star-input-row label { font-size: 36px; line-height: 1; color: var(--line); cursor: pointer; transition: color var(--t-fast), transform var(--t-fast); }
+.star-input-row label:hover,
+.star-input-row label:hover ~ label,
+.star-input-row input:checked ~ label { color: var(--sun); }
+.star-input-row label:hover { transform: scale(1.1); }
+.star-input-row input:focus-visible + label { outline: 3px solid var(--navy); outline-offset: 2px; border-radius: 4px; }
+.review-msg { min-height: 1.4em; font-weight: 600; margin: 4px 0 12px; }
+.review-msg.is-error { color: var(--red); }
+.review-msg.is-ok { color: #15803D; }
+.review-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; text-align: center; }
+
 /* ══════════════════════════════════════════════════════════
    §5.13  FAQ accordion
    ══════════════════════════════════════════════════════════ */
