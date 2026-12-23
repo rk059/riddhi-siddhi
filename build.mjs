@@ -622,6 +622,12 @@ if (existsSync(pub)) {
   }
 }
 
+// ─── 404 page ─────────────────────────────────────────────────────────────────
+// Cloudflare Pages serves dist/404.html (with a real 404 status) for unknown URLs.
+// Without it, Pages falls back to the homepage with 200 (a "soft 404").
+copyFileSync(join(dist, '404', 'index.html'), join(dist, '404.html'));
+console.log('  ✓ 404.html');
+
 // ─── Cache-busting ────────────────────────────────────────────────────────────
 // /assets/* is cached for a year (immutable) by browsers and Cloudflare, so the
 // CSS/JS links carry a content hash: any change gets a new URL and is fetched fresh.
