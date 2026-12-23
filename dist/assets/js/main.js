@@ -129,8 +129,27 @@
         }
       }
 
-      if (!valid) e.preventDefault();
+      if (!valid) { e.preventDefault(); return; }
+
+      // Items to move: send the ticked chips as one readable list
+      var itemsField = qform.querySelector('[name="items_to_move"]');
+      if (itemsField) {
+        itemsField.value = Array.prototype.map.call(
+          qform.querySelectorAll('[data-item]:checked'), function (c) { return c.value; }
+        ).join(', ');
+      }
     });
+
+    // Live count of ticked items next to "Items to move"
+    var itemsCount = qform.querySelector('.qf-items-count');
+    if (itemsCount) {
+      qform.querySelectorAll('[data-item]').forEach(function (box) {
+        box.addEventListener('change', function () {
+          var n = qform.querySelectorAll('[data-item]:checked').length;
+          itemsCount.textContent = n ? n + ' selected' : '';
+        });
+      });
+    }
 
     // Real-time clear on input
     qform.querySelectorAll('.input').forEach(function (input) {

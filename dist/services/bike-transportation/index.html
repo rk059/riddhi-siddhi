@@ -38,7 +38,7 @@
 <link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Stylesheet -->
-<link rel="stylesheet" href="/assets/css/main.css?v=061418df49">
+<link rel="stylesheet" href="/assets/css/main.css?v=c41b3f18cf">
 <!-- JSON-LD structured data -->
 <script type="application/ld+json">
 {
@@ -544,6 +544,31 @@
     </div>
   </div>
 
+  <!-- Items to move: chips are joined into "items_to_move" by main.js on submit -->
+  <details class="qf-items">
+    <summary>
+      <span>Items to move <small>(optional – helps us quote accurately)</small></span>
+      <span class="qf-items-count" aria-live="polite"></span>
+    </summary>
+    <div class="item-chips" role="group" aria-label="Common items">
+      <label class="item-chip"><input type="checkbox" value="Bed" data-item><span>Bed</span></label>
+      <label class="item-chip"><input type="checkbox" value="Sofa" data-item><span>Sofa</span></label>
+      <label class="item-chip"><input type="checkbox" value="Fridge" data-item><span>Fridge</span></label>
+      <label class="item-chip"><input type="checkbox" value="Washing machine" data-item><span>Washing machine</span></label>
+      <label class="item-chip"><input type="checkbox" value="TV" data-item><span>TV</span></label>
+      <label class="item-chip"><input type="checkbox" value="Wardrobe / Almirah" data-item><span>Wardrobe / Almirah</span></label>
+      <label class="item-chip"><input type="checkbox" value="Dining table" data-item><span>Dining table</span></label>
+      <label class="item-chip"><input type="checkbox" value="AC" data-item><span>AC</span></label>
+      <label class="item-chip"><input type="checkbox" value="Cartons / boxes" data-item><span>Cartons / boxes</span></label>
+      <label class="item-chip"><input type="checkbox" value="Bike" data-item><span>Bike</span></label>
+      <label class="item-chip"><input type="checkbox" value="Car" data-item><span>Car</span></label>
+    </div>
+    <label for="qf-other-items" class="sr-only">Other items or details</label>
+    <textarea class="input" id="qf-other-items" name="other_items" rows="2" maxlength="600"
+      placeholder="Other items or details, e.g. 2 beds, piano, 15 cartons, glass showcase"></textarea>
+    <input type="hidden" name="items_to_move" value="">
+  </details>
+
   <button type="submit" class="btn btn-red btn-full">
     Get My Free Quote
     <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -842,6 +867,6 @@
    class="fab-wa" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer">
   <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
 </a>
-<script src="/assets/js/main.js?v=7abe34b036" defer></script>
+<script src="/assets/js/main.js?v=ff2049219d" defer></script>
 </body>
 </html>
